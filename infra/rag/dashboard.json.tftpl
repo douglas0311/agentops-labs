@@ -240,6 +240,19 @@
         "title": "Alarms (SLO burn)",
         "alarms": ${jsonencode(alarm_arns)}
       }
+    },
+    {
+      "type": "log",
+      "x": 0,
+      "y": 23,
+      "width": 12,
+      "height": 4,
+      "properties": {
+        "title": "Estimated Nova Pro cost, model tokens only (list price checked 2026-12-26: $0.0008 in, $0.0032 out per 1K tokens)",
+        "region": "us-east-1",
+        "view": "table",
+        "query": "SOURCE '${trace_group}' | parse @message /\"input_tokens\":(?<tin>\\d+)/ | parse @message /\"output_tokens\":(?<tout>\\d+)/ | filter ispresent(tin) | stats count(*) as requests, sum(tin) as input_tokens, sum(tout) as output_tokens, (sum(tin) * 0.0008 + sum(tout) * 0.0032) / 1000 as est_cost_usd, (sum(tin) * 0.0008 + sum(tout) * 0.0032) / count(*) as est_cost_usd_per_1000_requests"
+      }
     }
   ]
 }
