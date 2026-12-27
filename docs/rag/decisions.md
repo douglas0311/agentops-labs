@@ -248,3 +248,26 @@ Each entry records what was decided, why, and what was left out. Status is `Acce
   - **Estimated cost query:** 72 requests, $0.05617, $0.7801 per 1000 requests, equal to the hand calculation.
   - **Limits found:** (1) the availability window is one hour and the alarm stays in `ALARM` until the clock hour changes, even if the fault is fixed sooner, so it says an incident happened but not when it ended. (2) It measures the error rate of the hour, so a short burst on top of a lot of healthy traffic does not fire it (48 errors among 1000 good requests is 4.6%, under 14.4%). A 5-minute short window, as in multi-window burn-rate alerting, would catch it. (3) Only one kind of failure was tried (Lambda throttled). (4) The failed requests answered in about 18 ms, so a latency alarm cannot see this kind of failure.
 
+## D20. Retrieval metrics: recall@k by facts (B) and by document (A), criteria fixed before the first run
+- **Status:** Accepted (2026-12-27). The criteria were written before any result was computed. Tool: `agents/sal/tools/retrieval_metrics.py` (11 tests). First baseline below.
+- **Context:** Weeks 3 and 4 need precision@k and recall@k. The eval set has `source_doc` (document level) and `answer_facts` (text that must appear), but no chunk-level labels. Marking chunk ids by hand breaks every time the chunking changes, and we want to test chunk sizes later. Today a low completeness cannot be told apart as a retrieval problem or a generation problem.
+- **Decision:**
+  1. **Two readings, reported together.** **B (by facts):** recall@k of a question is the share of its `answer_facts` that appear in the text of the k retrieved chunks. **A (by document):** whether the k chunks include the question's `source_doc`; for a compound question (`source_doc` is a list) every listed document must be present. Sal lists the cases where **A is right and B is wrong** (the right document, the wrong passage).
+  2. **Matching rule (fixed now):** a fact appears in a chunk if it is a substring of the chunk text after lowercasing both and collapsing whitespace. No fuzzy matching. A fact written differently in the chunk counts as missing, and is reported as a labeling problem, not hidden.
+  3. **What enters:** only the questions with `answer_facts` (22 across both corpora; 20 in a v1 run). Q12, Q13, Q14, Q15 and Q23 (decline, clarify, false premise) are left out of recall@k and the report says so. precision@k (chunks with at least one fact, over k) is reported as context and never as a grade: its ceiling is 1/3 when the whole answer is in one chunk and k = 3.
+  4. **Source of the chunk text:** the eval results already contain it (`retrieved[].metadata.chunk_text`, with `rank`, `distance`, `document_name` and `chunk_index`). Nothing is read from the index and `LOG_TRACE` stays off, so the eval changes no deployed configuration and writes no private text to the logs. The chunks are ranked, so one run with a large `top_k` gives the numbers for any smaller k. This replaces two earlier ideas written in this entry's draft (turning `LOG_TRACE` on, then reading the text with `GetVectors`); both were unnecessary.
+  5. **Gate:** retrieval is deterministic (same embeddings, same index), so recall@k should be identical on every run. The rule has no tolerance: any drop against the baseline fails the gate, unless a decision here justifies the change. The first run is a baseline and blocks nothing.
+- **Limits:** substring matching is strict and can undercount; a fact present in a chunk does not prove the chunk is the one the model used; recall@k says nothing about the declines.
+- **Check:** on the saved results (no new deployment). (1) Retrieval is deterministic: the 5 repetitions of every question return the same top k, in three runs with `top_k` = 7 and two with `top_k` = 3. (2) A run with `top_k` = 7 cut to k = 3 gives the same recall, A and precision, question by question, as two real runs with `top_k` = 3. (3) Q19 and Q25 were checked by hand against the retrieved chunks and the corpus.
+
+**First baseline** (v1 corpus, 20 scored questions; Q12, Q13, Q14 and Q15 left out):
+
+| k | Mean recall (B) | Questions with recall 1.0 | Document hit (A) | A right, B wrong | Not complete |
+| --- | --- | --- | --- | --- | --- |
+| 3 | 0.942 | 18 of 20 | 19 of 20 | Q19 | Q19 (1 of 3 facts), Q25 (1 of 2; the plan-limits document is not in the top 3) |
+| 7 | 0.983 | 19 of 20 | 20 of 20 | Q19 | Q19 |
+
+- Q25 is fixed by k = 7 (the plan-limits chunk is at rank 6). Q19 is not: its three documents are retrieved at k = 3, but the chunk with the row `API access | No` appears only at rank 7. This agrees with D16 (top_k = 7 did not fix Q19).
+- **Labeling problem (not fixed, reported):** the Q19 fact `The Free plan has no API access` is not written like that in any document (the table says `API access | No | Yes | Yes`). With the matching rule above it can never be found, so Q19 cannot reach recall 1.0 at any k. Changing the label now would be a change made after seeing the data, so it is left as it is and decided in its own entry.
+- **A bug found and fixed while building the tool:** the first version compared `source_doc` as a text, but it is a list in compound questions, so it reported A wrong for Q19 and Q25. Fixed with the list rule in point 1 and a test.
+
