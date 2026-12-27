@@ -31,6 +31,13 @@ Do not copy documents into `~/Desktop/Elias/PDFs` any more. The uploader sends e
    python run_eval.py --corpus v1 --profile NOMBRE_REAL
    ```
    It writes `results/baseline-<UTC time>.json`. If every call fails it stops and writes nothing.
+4a. **Retrieval gate (D21).** Run it on the file that step 4 saved. It needs no AWS and no installs.
+   ```bash
+   cd ~/Documents/GitHub/eks-learning-lab
+   python3 agents/sal/tools/retrieval_gate.py check RUTA_DEL_RESULTADO.json --baseline scripts/rag/eval/retrieval-baseline-v1.json
+   echo "exit=$?"
+   ```
+   `exit=0`: passed, nothing else to investigate, go on to the destroy. `exit=1`: recall dropped; **keep the lab up** and investigate before destroying it. `exit=2`: the gate could not be applied (wrong file or corpus). Use `--reps 2` in step 4 so the gate can also check that retrieval is deterministic.
 4b. **Optional: send traffic through the public API** (only when you want to see availability and latency on the dashboard). `run_eval.py` calls the Lambda directly, so those two panels stay empty without this. The site URL is in the summary of the deploy run.
    ```bash
    cd ~/Documents/GitHub/eks-learning-lab

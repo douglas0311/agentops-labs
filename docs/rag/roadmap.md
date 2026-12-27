@@ -30,9 +30,9 @@ Theory: fine-tuning vs RAG vs prompting.
 ### Weeks 3 and 4: evals in CI
 Theory: evaluation metrics, LLM-as-a-judge.
 
-- [ ] Golden set: the evaluation set with the correct chunks marked per question (today: 23 questions, `answer_facts` mark chunk-level facts)
-- [ ] precision@k, recall@k and groundedness computed automatically
-- [ ] GitHub Actions blocks a change that makes quality worse
+- [x] Golden set: the evaluation set with the correct chunks marked per question (27 questions, 22 with `answer_facts` that mark chunk-level facts, see D10 and D20)
+- [x] precision@k, recall@k and groundedness computed automatically (recall@k by facts and by document: `agents/sal/tools/retrieval_metrics.py`, D20; groundedness: D18)
+- [ ] GitHub Actions blocks a change that makes quality worse (stage 1 done, D21: the gate tool and the baseline, checked on a fresh deployment; stage 2, an `eval` action in *RAG Lab*, is pending)
 
 ### Weeks 5 and 6: governance
 Theory: chain-of-thought, Tree of Thoughts, parameters (such as temperature) by task type.
