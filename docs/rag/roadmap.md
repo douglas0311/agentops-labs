@@ -1,6 +1,6 @@
 # Roadmap: from RAG lab to an operated AI system (12 weeks)
 
-Written 2026-12-17.
+Written 2026-12-17. Updated 2026-12-26 (alarms tested, OpenTelemetry made conditional, Elias shadowing planned).
 
 ## Goal
 
@@ -24,8 +24,8 @@ Theory: fine-tuning vs RAG vs prompting.
 - [x] Add input and output tokens, and the prompt version, to the TRACE (code done 2026-12-18, deployed) (see [observability/logging-design.md](observability/logging-design.md))
 - [x] Dashboard: latency, errors, tokens, stage timings (2026-12-26, see [D19](decisions.md)); estimated model cost added (price from the AWS Price List API, 2026-12-26)
 - [x] SLOs written down ([observability/slos.md](observability/slos.md))
-- [ ] SLIs computed in CloudWatch and SLOs evaluated there (availability and latency SLIs measured 2026-12-26; burn-rate alarms written but not yet tested in a deployed lab; quality stays offline, see D19)
-- [ ] Traces with OpenTelemetry (ADOT layer on Lambda) and X-Ray: a timeline of embedding, retrieval and generation
+- [x] SLIs computed in CloudWatch and SLOs evaluated there (availability and latency SLIs measured 2026-12-26; availability alarm tested with a real fault, latency alarm only with a forced state; limits in [D19](decisions.md); quality stays offline)
+- [ ] Conditional: traces with OpenTelemetry (ADOT layer on Lambda) and X-Ray. Build it only if an experiment shows the TRACE is not enough: first we solve a controlled fault using only the TRACE and logs, and write down what was missing. Scenario A (the TRACE is enough) and scenario B (the cause is inside a stage) are designed together with the incidents below
 
 ### Weeks 3 and 4: evals in CI
 Theory: evaluation metrics, LLM-as-a-judge.
@@ -45,6 +45,7 @@ Theory: chain-of-thought, Tree of Thoughts, parameters (such as temperature) by 
 - [ ] Break things on purpose: failing ingestion, an outdated document, a prompt that makes things worse, throttling (429)
 - [ ] Detect each one with an alarm
 - [ ] One post-mortem per incident
+- [ ] Design the incidents as two groups: A (the cause is visible in the TRACE and logs) and B (the cause is only visible inside a stage), checked by hand before use. They become the test bed for Elias
 
 ### Weeks 9 and 10: security
 - [ ] A document with a hidden prompt injection, and the guardrail that stops it
@@ -55,6 +56,7 @@ Theory: chain-of-thought, Tree of Thoughts, parameters (such as temperature) by 
 - [ ] Sal (judge) and Elias (support) with human in the loop
 - [ ] Minimum permissions per agent
 - [ ] A trace per step and a cost cap
+- [ ] Elias in shadowing on the A and B incidents: read-only, we watch whether he escalates from the TRACE to traces only when needed (and not when the TRACE is enough). Success criteria are written before the run. Only after that does he decide alone
 
 ## What already exists
 
