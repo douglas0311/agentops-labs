@@ -26,7 +26,9 @@ env:
   STATE_BUCKET: douglas-sre-s3-terraform-state
 jobs:
   rag:
-    if: github.ref == 'refs/heads/main'
+    # main, or a branch named eval/... to test a change before merging it (D22).
+    # The trust policy of the CI role allows only these refs (iam/rag-ci-trust.json).
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/eval/')
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:

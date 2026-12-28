@@ -1,0 +1,124 @@
+name: RAG Eval
+# D22: evaluation as its own pipeline. It assumes the lab is already deployed
+# (RAG Lab, action deploy, from the same branch) and corpus v1 is uploaded.
+# It never deploys or destroys anything.
+on:
+  workflow_dispatch:
+    inputs:
+      corpus:
+        description: 'Highest corpus version uploaded to the lab'
+        type: choice
+        options: [v1]
+        default: v1
+        required: true
+      reps:
+        description: 'Times each question is asked (2 or more, so the gate can check that retrieval is deterministic)'
+        type: string
+        default: '2'
+      baseline:
+        description: 'Retrieval baseline (D21)'
+        type: string
+        default: scripts/rag/eval/retrieval-baseline-v1.json
+      eval_set:
+        description: 'Evaluation set'
+        type: string
+        default: scripts/rag/eval/eval-set.json
+permissions:
+  contents: read
+  id-token: write
+# Same group as RAG Lab: an eval never runs during a deploy or a destroy.
+concurrency:
+  group: terraform-rag-interview
+  cancel-in-progress: false
+env:
+  AWS_REGION: us-east-1
+  AWS_PAGER: ''
+  QUERY_FUNCTION: rag-interview-lab-query
+jobs:
+  eval:
+    # main, or a branch named eval/... (the trust policy of the CI role allows only these).
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/heads/eval/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate inputs
+        env:
+          REPS: ${{ inputs.reps }}
+          BASELINE: ${{ inputs.baseline }}
+          EVAL_SET: ${{ inputs.eval_set }}
+        run: |
+          case "$REPS" in ''|*[!0-9]*) echo "reps must be a number"; exit 1 ;; esac
+          test "$REPS" -ge 2 || { echo "reps must be at least 2"; exit 1; }
+          test -f "$BASELINE" || { echo "Baseline not found: $BASELINE"; exit 1; }
+          test -f "$EVAL_SET" || { echo "Evaluation set not found: $EVAL_SET"; exit 1; }
+      - name: Install dependencies
+        run: python -m pip install -r modules/knowledge_base_query/tests/requirements.txt
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::490224159848:role/TerraformSRELabGitHubActionsRole
+          aws-region: us-east-1
+          role-duration-seconds: 3600
+      - name: Check that the lab is deployed
+        run: |
+          test "$(aws sts get-caller-identity --query Account --output text)" = 490224159848
+          if ! aws lambda get-function --function-name "$QUERY_FUNCTION" > /dev/null 2>&1; then
+            echo "The lab is not deployed. Run RAG Lab, action deploy, from this branch, then upload corpus v1 (runbook step 3)." >&2
+            exit 1
+          fi
+      - name: Run the evaluation set
+        id: run
+        env:
+          CORPUS: ${{ inputs.corpus }}
+          REPS: ${{ inputs.reps }}
+          EVAL_SET: ${{ inputs.eval_set }}
+        run: |
+          OUT="$RUNNER_TEMP/eval-results"
+          set +e
+          python scripts/rag/eval/run_eval.py --corpus "$CORPUS" --reps "$REPS" --eval-set "$EVAL_SET" \
+            --function "$QUERY_FUNCTION" --out-dir "$OUT" --user-id "ci-$GITHUB_RUN_ID"
+          CODE=$?
+          set -e
+          echo "exit=$CODE" >> "$GITHUB_OUTPUT"
+          FILE=$(ls "$OUT"/baseline-*.json 2>/dev/null | head -1)
+          test -n "$FILE" || { echo "No results were written (every call failed)." >&2; exit 1; }
+          echo "file=$FILE" >> "$GITHUB_OUTPUT"
+      - name: Retrieval gate (D21)
+        id: gate
+        env:
+          RESULTS: ${{ steps.run.outputs.file }}
+          BASELINE: ${{ inputs.baseline }}
+          EVAL_SET: ${{ inputs.eval_set }}
+        run: |
+          set +e
+          python agents/sal/tools/retrieval_gate.py check "$RESULTS" --baseline "$BASELINE" --eval-set "$EVAL_SET" | tee "$RUNNER_TEMP/eval-results/gate.txt"
+          CODE=${PIPESTATUS[0]}
+          set -e
+          {
+            echo "## Retrieval gate"
+            echo
+            echo "Branch: \`$GITHUB_REF_NAME\`, commit \`${GITHUB_SHA::7}\`, exit code $CODE (0 pass, 1 regression, 2 could not be applied)."
+            echo
+            echo '```'
+            cat "$RUNNER_TEMP/eval-results/gate.txt"
+            echo '```'
+            echo
+            echo "If every question shows fewer than k chunks, corpus v1 was probably not uploaded. The lab stays deployed: run RAG Lab destroy when you are done."
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$CODE"
+      - name: Fail if some calls failed
+        if: steps.run.outputs.exit != '0'
+        run: |
+          echo "Some calls to the query Lambda failed (run_eval exit ${{ steps.run.outputs.exit }}). See the results file." >&2
+          exit 1
+      - name: Save results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rag-eval-${{ github.run_id }}
+          path: ${{ runner.temp }}/eval-results/
+          if-no-files-found: ignore
+          retention-days: 90

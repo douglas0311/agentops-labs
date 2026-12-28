@@ -38,6 +38,7 @@ Do not copy documents into `~/Desktop/Elias/PDFs` any more. The uploader sends e
    echo "exit=$?"
    ```
    `exit=0`: passed, nothing else to investigate, go on to the destroy. `exit=1`: recall dropped; **keep the lab up** and investigate before destroying it. `exit=2`: the gate could not be applied (wrong file or corpus). Use `--reps 2` in step 4 so the gate can also check that retrieval is deterministic.
+4c. **Alternative to steps 4 and 4a, in CI (D22).** GitHub Actions, workflow *RAG Eval*, same branch as the deploy (`main` or `eval/...`), `reps = 2`. It runs the evaluation and the retrieval gate and saves the results as an artifact. Green: passed. Red: read the summary of the run, keep the lab up and investigate. It never destroys: step 9 is still yours.
 4b. **Optional: send traffic through the public API** (only when you want to see availability and latency on the dashboard). `run_eval.py` calls the Lambda directly, so those two panels stay empty without this. The site URL is in the summary of the deploy run.
    ```bash
    cd ~/Documents/GitHub/eks-learning-lab
