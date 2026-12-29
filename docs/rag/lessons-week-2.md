@@ -43,7 +43,7 @@ The availability alarm uses a one-hour window. It stays red until the clock hour
 Unit tests and `terraform validate` run in every pull request with no AWS and see logic and syntax. The smoke test sees "did it deploy and answer". The eval and the gate see retrieval quality and need the lab. Alarms see real failures under traffic. The slower and more expensive a check is, the later it runs.
 
 ### 7. A gate has to run where the change can still be stopped
-Today the eval and the gate are run by hand, and the *RAG Lab* workflow deploys from `main`, so a check runs **after** a change is merged. A gate that blocks a pull request needs an `eval` action that deploys the branch, evaluates, applies the baseline and destroys, with a required check on the pull request. That is stage 2, still to be designed (D21).
+Today the eval and the gate are run by hand, and the *RAG Lab* workflow deploys from `main`, so a check runs **after** a change is merged. A gate that blocks a pull request needs an `eval` action that deploys the branch, evaluates, applies the baseline and destroys, with a required check on the pull request. That is stage 2. **Update 2026-12-28 (D22):** stage 2a now exists. A separate *RAG Eval* workflow runs the gate from an `eval/*` branch before the merge (retrieval only, one lab at a time, corpus upload still manual). Groundedness in CI (stage 2b) is still pending.
 
 ### 8. Do not choose the tool before the evidence says you need it
 OpenTelemetry was on the plan from the start. We made it conditional: first solve a controlled fault with only the TRACE and the logs, write down what was missing, and build tracing only if something is. The same incidents will be the test bed for the support agent, in shadowing mode.
@@ -54,10 +54,10 @@ OpenTelemetry was on the plan from the start. We made it conditional: first solv
 - **Right document, wrong passage.** Q19 and why a document-level check lies (lesson 4).
 - **An alarm that stays red.** What a one-hour window says and does not say (lesson 5).
 - **Three mistakes before lunch.** Looking at the raw rows before changing anything (lesson 3). Keep it honest: the mistakes were real and each was caught by a check.
-- **The gate that can only run after the merge.** Why automation has to run where the change can still be stopped (lesson 7).
+- **The gate that can only run after the merge.** Why automation has to run where the change can still be stopped (lesson 7; D22 moved it before the merge).
 
 ## What is still open
 
-- Stage 2 of the gate (D21): an `eval` action in *RAG Lab*, with IAM for the CI role, a cost decision, and a branch to deploy.
+- Stage 2b of the gate (D22): groundedness in CI. The CI role has to call the judge model, and the 99 % threshold must be redefined for a small sample.
 - Experiment with the support agent: scenarios where the TRACE is enough (A) and where it is not (B), with success criteria written before the run.
 - The latency alarm has only been tested with a forced state.
