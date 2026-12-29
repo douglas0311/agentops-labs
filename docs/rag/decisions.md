@@ -298,3 +298,28 @@ Each entry records what was decided, why, and what was left out. Status is `Acce
 - **Limits:** one lab only: deploying a branch replaces whatever was deployed. *RAG Eval* does not prove that the deployed code comes from its own branch: deploy and evaluate from the same branch, one after the other. The corpus upload is still manual (outside the repo). Retrieval only: a prompt change does not move recall. The old `eks-learning-lab` entry stays in the trust policy (dead since the rename); its cleanup waits for the account hardening phase (private backlog).
 - **Check (to do)- **Check (2026-12-28):** the trust policy was applied and accepted a run from `eval/d22-check`. *RAG Lab* deployed from the branch, corpus v1 was uploaded, and *RAG Eval* passed: `Gate PASSED at k=3: 20 questions, 0 problems, 0 improvements` (same as D21). Negative test: with a copy of the baseline where Q05 expected 3 facts instead of 2, *RAG Eval* failed in the gate step: `REGRESSION Q05: recall@3 fell from 3/2 to 2/2`, `1 problems`, exit code 1. The `missing:` list was empty, as expected for an impossible count (3 of 2 facts). The test baseline lived only on the test branch, which was deleted.
 - **Lesson:** the first negative run failed for the wrong reason: it was started from `main`, where the test baseline did not exist. The input check stopped it before any AWS call. Always check "Use workflow from" and the branch shown in the run.
+
+## D23. Investigation agent v0: offline first, Claude through Bedrock, success criteria fixed before building
+- **Status:** Accepted (2026-12-29). Design only: nothing is built yet.
+- **Context:** `agent-design.md` described an agent that reads the TRACE from CloudWatch and re-runs questions, which needs the lab up. We already have most of what an investigation needs in files: the eval results carry `retrieved[].metadata.chunk_text`, rank and distance (D20), and Sal already computes recall by facts and by document. A script (`retrieval_metrics.py`) finds *that* Q19 lost a fact; the agent is only worth building where a script says what failed but not why, so its tools are the ones we already have, and it only decides the order and when to stop.
+- **Decision:**
+  1. **Scope (option C):** v0 runs **offline** on result files (no lab, no CloudWatch). The design also writes down v1 (live), with its tools and its own success criteria. The tools have **the same interface in v0 and v1**: only the data source changes. Live code is **not** written until v1 starts.
+  2. **Model:** Claude through Amazon Bedrock (tool use). Not Nova Pro: the agent should not be the same model as the system it investigates.
+  3. **Read-only.** No tool changes anything. The only outbound call is the model invocation.
+  4. **New failure class `incomplete`:** the answer is correct but misses part of what the question asks (completeness, D14). Q19 and Q25 are this case. It is added to the taxonomy in `agent-design.md`.
+  5. **Output:** failed stage, class, evidence (chunk id, doc and rank), confidence, and what it ruled out.
+- **Success criteria (written before the first run; any change after seeing results is documented as such):**
+
+  | Case | What the agent must find, without being told |
+  | --- | --- |
+  | Q19 (real failure) | Stage `retrieval`, class `incomplete`. Evidence: the fact "The Free plan has no API access" is in chunk 1 of `04-api-integration-faq.md`; retrieval brought chunk 6 of that same document instead |
+  | Q25 (real failure) | Stage `retrieval`, class `incomplete`. Evidence: the plan-limits document appears at rank 6, outside the top 3 |
+  | Q05 (control, passes) | Class `correct`. It must **not** invent a problem |
+
+  1. Correct stage in all 3 cases, in **3 of 3 runs** per case (the model can vary).
+  2. **Every chunk it cites must exist** in what its tools returned. A script checks it, not the agent.
+  3. At most **8 tool calls** per case.
+  4. All tools read-only.
+  5. Every diagnosis includes a confidence and a list of what it ruled out.
+- **Limits:** three cases are a smoke test, not a measurement. `not_reached_us` cannot be tested offline (it needs `search_logs`). Offline results come from one corpus and one run file. Cost per case is **not estimated here**: it is measured and recorded with the first run.
+- **Open:** the AWS profile needs permission to invoke the chosen Claude model on Bedrock (IAM is changed by Douglas with the admin profile, never by the agent), and the model and inference profile have to be picked and written here when known.

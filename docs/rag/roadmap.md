@@ -53,6 +53,7 @@ Theory: chain-of-thought, Tree of Thoughts, parameters (such as temperature) by 
 - [ ] Audit logs
 
 ### Weeks 11 and 12: agents
+- [ ] Investigation agent v0, offline on result files (design and criteria: D23); v1 live after it
 - [ ] Sal (judge) and Elias (support) with human in the loop
 - [ ] Minimum permissions per agent
 - [ ] A trace per step and a cost cap

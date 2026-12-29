@@ -1,6 +1,6 @@
 # Investigation agent: design
 
-Status: **proposed**. Nothing here is built yet.
+Status: **v0 in design** (D23). Nothing here is built yet. v0 runs offline on result files; v1 (live) is described below but not coded.
 
 ## Goal
 Given a bad answer, find out which stage failed and why, using evidence, and say how confident the diagnosis is.
@@ -20,6 +20,7 @@ question -> think -> call a tool -> read result -> need more evidence? -> yes: l
 | `false_refusal` | The answer is in the documents, the system declined |
 | `answered_with_disclaimer` | Correct content followed by a contradictory refusal |
 | `ungrounded` | The system answered with content that is not in the retrieved chunks |
+| `incomplete` | The answer is correct but misses part of what the question asks (completeness, D14). Q19 and Q25 |
 | `incorrect` | The answer contradicts the documents |
 | `behavior_mismatch` | Wrong behaviour for the question type, such as a refusal where a clarifying question was expected |
 | `not_reached_us` | The reported error was not produced by Ledgerly: the response had no `X-Ledgerly-Request-Id` and our logs show no request in that time window |
@@ -49,16 +50,22 @@ Deterministic rules first.
 
 The LLM judge handles doubtful cases and compares the answer with `ground_truth`.
 
-**Chunk-level check.** "The right document was retrieved" is not the same as "the right chunk was retrieved". The rule checks the chunk text against key facts of the ground truth. Each entry of `eval-set.json` has an `answer_facts` list (phrases that the answer-bearing chunks must contain), so the check is a plain substring test. In the baseline, document-level and chunk-level checks gave the same verdict for every refusal. The chunk text comes from `get_chunks`, which reads it from the index.
+**Chunk-level check.** "The right document was retrieved" is not the same as "the right chunk was retrieved". The rule checks the chunk text against key facts of the ground truth. Each entry of `eval-set.json` has an `answer_facts` list (phrases that the answer-bearing chunks must contain), so the check is a plain substring test. In the baseline, document-level and chunk-level checks gave the same verdict for every refusal. The chunk text comes from `get_chunks`. In v0 it reads `retrieved[].metadata.chunk_text` from the eval result file (D20); in v1 it reads the index (`GetVectors`).
 
-## Planned tools
-| Tool | Purpose |
-| --- | --- |
-| `get_trace(request_id)` | Fetch the TRACE line for one request from CloudWatch Logs |
-| `get_chunks(request_id)` | Return the retrieved chunks with text, rank and distance. Reads the chunk keys from the TRACE and the text from the index (`GetVectors`), so it does not depend on `LOG_TRACE` |
-| `search_logs(window, question_hash, user_hash)` | Find related requests |
-| `rerun(question, variant)` | Ask a variant question to test a hypothesis |
-| `compare_runs(run_a, run_b)` | Compare two evaluation runs, before and after a fix |
+## Tools: v0 (offline) and v1 (live)
+Same interface in both: only the data source changes. All read-only.
+
+| Tool | Purpose | v0 offline | v1 live |
+| --- | --- | --- | --- |
+| `get_case(qid)` | Question, expected behaviour, `ground_truth`, `answer_facts` | `eval-set.json` | same |
+| `get_chunks(qid)` | Retrieved chunks with text, doc, rank and distance | result file (`chunk_text`) | TRACE keys + index (`GetVectors`) |
+| `fact_ranks(qid, k)` | Which `answer_facts` appear in which rank (wraps Sal `retrieval_metrics`) | result file | same |
+| `compare_runs(run_a, run_b)` | Compare two runs, before and after a change | two result files | same |
+| `get_trace(request_id)` | The TRACE line of one request | the response record in the file (rank, timings) | CloudWatch Logs |
+| `search_logs(window, question_hash, user_hash)` | Find related requests (needed for `not_reached_us`) | **not available** | CloudWatch Logs |
+| `rerun(question, variant)` | Ask a variant question to test a hypothesis | **not available** | query API |
+
+Success criteria for v0 are in D23 and were fixed before building.
 
 ## Troubleshooting needs mapped to TRACE fields
 | Need | Field |
@@ -73,7 +80,7 @@ The LLM judge handles doubtful cases and compares the answer with `ground_truth`
 Failed stage, class, evidence (request IDs and chunk ranks), confidence, hypotheses ruled out, and a recommended fix.
 
 ## Where it runs
-Locally first: a Python CLI that calls Bedrock with tools and reads CloudWatch Logs, plus a simple local GUI. A Lambda version comes later.
+Locally first: a Python CLI that calls Claude through Bedrock with tools. v0 reads result files (no AWS besides the model call); v1 adds CloudWatch Logs and the query API; a simple local GUI and a Lambda version come later.
 
 ## Backlog
 - Investigate why the deploy smoke test fails after the prefix change; the deployed system itself worked when tested.
