@@ -112,7 +112,13 @@ class CaseTools:
         }
 
     def fact_ranks(self, qid: str, run: str | None = None) -> dict:
-        """For every `answer_fact`, the first rank at which a retrieved chunk contains it (None if none does)."""
+        """For every `answer_fact`, the first rank at which a retrieved chunk contains it (None if none does).
+
+        `in_corpus` (v0.1, D24): for a fact that no retrieved chunk contains, where it lives in the knowledge base
+        (a list of {document, chunk_index, heading}; an empty list means it is in no document). None means "not
+        searched": the fact was retrieved, or it is too short to search. Finding a fact in the corpus is a lookup,
+        not a judgement, so the code does it instead of leaving it to the model to ask.
+        """
         label, resp = self._response(qid, run, self.retrieval_run)
         facts = self._question(qid).get("answer_facts") or []
         out = []
@@ -120,8 +126,10 @@ class CaseTools:
             rank = next((i for i, c in enumerate(resp.chunks, start=1) if fact_in_chunk(fact, c.text)), None)
             where = None if rank is None else {"document": resp.chunks[rank - 1].document,
                                                "chunk_index": resp.chunks[rank - 1].chunk_index}
+            searchable = rank is None and len(normalize(fact)) >= MIN_SEARCH_CHARS
             out.append({"fact": fact, "first_rank": rank,
-                        "in_deployed_top_k": rank is not None and rank <= self.deployed_k, "chunk": where})
+                        "in_deployed_top_k": rank is not None and rank <= self.deployed_k, "chunk": where,
+                        "in_corpus": self._search_corpus(normalize(fact)) if searchable else None})
         return {"run": label, "qid": qid, "deployed_top_k": self.deployed_k, "retrieved": len(resp.chunks), "facts": out}
 
     def compare_runs(self, qid: str, run_a: str, run_b: str) -> dict:
@@ -144,13 +152,7 @@ class CaseTools:
         needle = normalize(text)
         if len(needle) < MIN_SEARCH_CHARS:
             raise ToolError(f"search text is too short (needs at least {MIN_SEARCH_CHARS} characters)")
-        chunks = self._load_corpus()
-        matches = [
-            {"document": doc, "chunk_index": i, "heading": c.heading}
-            for doc, doc_chunks in sorted(chunks.items())
-            for i, c in enumerate(doc_chunks) if needle in normalize(c.text)
-        ]
-        return {"query": text, "documents_searched": len(chunks), "matches": matches}
+        return {"query": text, "documents_searched": len(self._load_corpus()), "matches": self._search_corpus(needle)}
 
     # ---- dispatch ------------------------------------------------------------------------------
 
@@ -166,6 +168,14 @@ class CaseTools:
             raise ToolError(f"bad arguments for {name}: {exc}") from exc
 
     # ---- internals -----------------------------------------------------------------------------
+
+    def _search_corpus(self, needle: str) -> list[dict]:
+        """`needle` is already normalised."""
+        return [
+            {"document": doc, "chunk_index": i, "heading": c.heading}
+            for doc, doc_chunks in sorted(self._load_corpus().items())
+            for i, c in enumerate(doc_chunks) if needle in normalize(c.text)
+        ]
 
     def _load_corpus(self) -> dict[str, list]:
         if self._corpus_chunks is None:

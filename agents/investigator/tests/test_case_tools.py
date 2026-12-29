@@ -45,6 +45,8 @@ class Base(unittest.TestCase):
             {"id": "Q1", "question": "What is the limit?", "expected_behavior": "answer", "ground_truth": "100 per minute",
              "answer_facts": ["100 requests per minute", "upgrade to Pro"], "source_doc": "plans.md",
              "answer_in_docs": True, "corpus": "v1", "trap": "SECRET HINT about the diagnosis"},
+            {"id": "Q3", "question": "Free plan API?", "expected_behavior": "answer", "ground_truth": "no API",
+             "answer_facts": ["The Free plan has no API access", "tiny"], "source_doc": "plans.md", "corpus": "v1"},
             {"id": "Q2", "question": "Unrelated?", "expected_behavior": "decline", "ground_truth": "n/a",
              "answer_in_docs": False, "corpus": "v1"},
         ]
@@ -54,8 +56,10 @@ class Base(unittest.TestCase):
                                             retrieved("faq.md", 3, "more")]),
             response("Q1", "Second rep answer", [retrieved("x.md", 9, "different")], rep=2),
             response("Q2", "", [], error="timeout"),
+            response("Q3", "Answer 3", [retrieved("faq.md", 0, "nothing useful")]),
         ]}
-        wide = {"responses": [response("Q1", "Long answer", [
+        wide = {"responses": [response("Q3", "Answer 3", [retrieved("faq.md", 0, "nothing useful")]),
+                              response("Q1", "Long answer", [
             retrieved("plans.md", 0, "intro"), retrieved("faq.md", 2, "other"), retrieved("faq.md", 3, "more"),
             retrieved("plans.md", 1, "Pro gets 100  requests per minute\nso Upgrade   to Pro"),
         ])]}
@@ -131,6 +135,30 @@ class ChunksAndRanksTests(Base):
         d = self.dir
         t = ct.CaseTools(d / "eval.json", {"answer": d / "answer.json", "retrieval": d / "answer.json"}, [], chunker=fake_chunker)
         self.assertEqual(t.fact_ranks("Q1", run="answer")["retrieved"], 3)
+
+
+class FactLocationTests(Base):
+    """v0.1 (D24): a fact no retrieved chunk contains comes with the place where it lives in the corpus."""
+
+    def facts(self, qid, run=None):
+        return {f["fact"]: f for f in self.tools().fact_ranks(qid, run=run)["facts"]}
+
+    def test_a_fact_that_was_not_retrieved_shows_where_it_lives(self):
+        f = self.facts("Q3")["The Free plan has no API access"]
+        self.assertIsNone(f["first_rank"])
+        self.assertEqual(f["in_corpus"], [{"document": "plans.md", "chunk_index": 1, "heading": "plans:1"}])
+
+    def test_a_fact_in_no_document_gives_an_empty_list(self):
+        f = self.facts("Q1", run="answer")["100 requests per minute"]
+        self.assertEqual(f["in_corpus"], [])
+
+    def test_a_retrieved_fact_is_not_searched(self):
+        f = self.facts("Q1")["100 requests per minute"]
+        self.assertEqual(f["first_rank"], 4)
+        self.assertIsNone(f["in_corpus"])
+
+    def test_a_fact_too_short_to_search_is_not_searched(self):
+        self.assertIsNone(self.facts("Q3")["tiny"]["in_corpus"])
 
 
 class CompareRunsTests(Base):
@@ -215,6 +243,11 @@ class RealDataTests(unittest.TestCase):
     def test_q19_retrieved_chunk_6_of_the_same_document(self):
         ids = [(c["document"], c["chunk_index"]) for c in self.t.get_chunks("Q19", k=3)["chunks"]]
         self.assertIn(("04-api-integration-faq.md", 6), ids)
+
+    def test_q19_missing_fact_comes_with_its_corpus_location(self):
+        f = self.ranks("Q19")["The Free plan has no API access"]
+        self.assertEqual([(m["document"], m["chunk_index"]) for m in f["in_corpus"]], [("04-api-integration-faq.md", 1)])
+        self.assertIsNone(self.ranks("Q19")["Wait 60 seconds and retry"]["in_corpus"])
 
     def test_q25_plan_limits_document_is_at_rank_6(self):
         r = self.ranks("Q25")
