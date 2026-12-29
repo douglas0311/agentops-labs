@@ -57,8 +57,10 @@ Same interface in both: only the data source changes. All read-only.
 
 | Tool | Purpose | v0 offline | v1 live |
 | --- | --- | --- | --- |
-| `get_case(qid)` | Question, expected behaviour, `ground_truth`, `answer_facts` | `eval-set.json` | same |
-| `get_chunks(qid)` | Retrieved chunks with text, doc, rank and distance | result file (`chunk_text`) | TRACE keys + index (`GetVectors`) |
+| `get_case(qid)` | Question, expected behaviour, `ground_truth`, `answer_facts` (not `trap`, D23 amendment 1) | `eval-set.json` | same |
+| `get_answer(qid, run)` | The answer being investigated, its request id and error | answer run file | the live response |
+| `get_chunks(qid, run, k)` | Retrieved chunks with text, doc, rank, distance and `in_deployed_top_k` | result file (`chunk_text`) | TRACE keys + index (`GetVectors`) |
+| `find_in_corpus(text)` | Document and chunk of the corpus that contain a text (same chunker as the ingestor) | corpus folder | same |
 | `fact_ranks(qid, k)` | Which `answer_facts` appear in which rank (wraps Sal `retrieval_metrics`) | result file | same |
 | `compare_runs(run_a, run_b)` | Compare two runs, before and after a change | two result files | same |
 | `get_trace(request_id)` | The TRACE line of one request | the response record in the file (rank, timings) | CloudWatch Logs |
