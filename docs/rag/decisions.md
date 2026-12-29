@@ -285,7 +285,7 @@ Each entry records what was decided, why, and what was left out. Status is `Acce
 
 
 ## D22. Retrieval gate, stage 2a: a separate *RAG Eval* workflow, run on `eval/*` branches before the merge
-- **Status:** Proposed (2026-12-28). Written, not yet run. Needs the trust policy change below applied by hand.
+- **Status:** Accepted (2026-12-28). Stage 2a works; stage 2b (groundedness in CI) is pending.
 - **Context:** D21 built the gate tool and the baseline (stage 1, manual). The roadmap asks GitHub Actions to block a change that makes quality worse. *RAG Lab* only ran from `main`, so any check came **after** the merge, and a bad change had to be reverted.
 - **Decision:**
   1. **Evaluation is its own workflow** (`.github/workflows/rag-eval.yml`), not an action inside *RAG Lab*. One pipeline, one task: *RAG Lab* deploys and destroys, *RAG Eval* only measures. The evaluation set and the baseline are inputs (paths), so the workflow can be reused.
@@ -296,4 +296,5 @@ Each entry records what was decided, why, and what was left out. Status is `Acce
   6. **Cost:** about 40 Lambda calls per run (20 questions x 2), a few cents of Nova Pro (D19). Accepted inside the AWS Budgets cap.
 - **Flow:** branch `eval/...` → *RAG Lab* `deploy` from the branch → upload corpus v1 (runbook step 3) → *RAG Eval* from the branch → if the gate passes, merge → *RAG Lab* `destroy`.
 - **Limits:** one lab only: deploying a branch replaces whatever was deployed. *RAG Eval* does not prove that the deployed code comes from its own branch: deploy and evaluate from the same branch, one after the other. The corpus upload is still manual (outside the repo). Retrieval only: a prompt change does not move recall. The old `eks-learning-lab` entry stays in the trust policy (dead since the rename); its cleanup waits for the account hardening phase (private backlog).
-- **Check (to do):** apply the trust policy; on a branch `eval/d22-ci-retrieval-gate`, deploy, upload v1, run *RAG Eval* and expect exit 0 (20 questions, 0 problems, as in D21). Then a negative test: run it with a baseline file edited to expect one more fact for Q05, and expect exit 1.
+- **Check (to do)- **Check (2026-12-28):** the trust policy was applied and accepted a run from `eval/d22-check`. *RAG Lab* deployed from the branch, corpus v1 was uploaded, and *RAG Eval* passed: `Gate PASSED at k=3: 20 questions, 0 problems, 0 improvements` (same as D21). Negative test: with a copy of the baseline where Q05 expected 3 facts instead of 2, *RAG Eval* failed in the gate step: `REGRESSION Q05: recall@3 fell from 3/2 to 2/2`, `1 problems`, exit code 1. The `missing:` list was empty, as expected for an impossible count (3 of 2 facts). The test baseline lived only on the test branch, which was deleted.
+- **Lesson:** the first negative run failed for the wrong reason: it was started from `main`, where the test baseline did not exist. The input check stopped it before any AWS call. Always check "Use workflow from" and the branch shown in the run.
