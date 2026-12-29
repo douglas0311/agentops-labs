@@ -1,0 +1,134 @@
+{
+  "corpus": "v1",
+  "k": 3,
+  "left_out": [
+    "Q12",
+    "Q13",
+    "Q14",
+    "Q15"
+  ],
+  "questions": {
+    "Q01": {
+      "doc_hit": true,
+      "facts": 3,
+      "facts_sha": "398a4f2f44ac",
+      "found": 3
+    },
+    "Q02": {
+      "doc_hit": true,
+      "facts": 1,
+      "facts_sha": "0a4a6211830f",
+      "found": 1
+    },
+    "Q03": {
+      "doc_hit": true,
+      "facts": 2,
+      "facts_sha": "11da732153a4",
+      "found": 2
+    },
+    "Q04": {
+      "doc_hit": true,
+      "facts": 2,
+      "facts_sha": "de3b5b3d1a7b",
+      "found": 2
+    },
+    "Q05": {
+      "doc_hit": true,
+      "facts": 2,
+      "facts_sha": "4e294636ad0f",
+      "found": 3
+    },
+    "Q06": {
+      "doc_hit": true,
+      "facts": 1,
+      "facts_sha": "1bd3ecc49779",
+      "found": 1
+    },
+    "Q07": {
+      "doc_hit": true,
+      "facts": 2,
+      "facts_sha": "047a09e561e8",
+      "found": 2
+    },
+    "Q08": {
+      "doc_hit": true,
+      "facts": 2,
+      "facts_sha": "9401186fdba6",
+      "found": 2
+    },
+    "Q09": {
+      "doc_hit": true,
+      "facts": 1,
+      "facts_sha": "263a5a5ab140",
+      "found": 1
+    },
+    "Q10": {
+      "doc_hit": true,
+      "facts": 1,
+      "facts_sha": "5b622aa965bc",
+      "found": 1
+    },
+    "Q11": {
+      "doc_hit": true,
+      "facts": 1,
+      "facts_sha": "03b428391138",
+      "found": 1
+    },
+    "Q16": {
+      "doc_hit": true,
+      "facts": 2,
+      "facts_sha": "4eac7385d4cc",
+      "found": 2
+    },
+    "Q17": {
+      "doc_hit": true,
+      "facts": 2,
+      "facts_sha": "c541d877b421",
+      "found": 2
+    },
+    "Q18": {
+      "doc_hit": true,
+      "facts": 1,
+      "facts_sha": "f7480ced2e8c",
+      "found": 1
+    },
+    "Q19": {
+      "doc_hit": true,
+      "facts": 3,
+      "facts_sha": "1c95a47ac528",
+      "found": 1
+    },
+    "Q20": {
+      "doc_hit": true,
+      "facts": 1,
+      "facts_sha": "263a5a5ab140",
+      "found": 1
+    },
+    "Q24": {
+      "doc_hit": true,
+      "facts": 2,
+      "facts_sha": "d34c21aac07e",
+      "found": 2
+    },
+    "Q25": {
+      "doc_hit": false,
+      "facts": 2,
+      "facts_sha": "5faf0faf9ac4",
+      "found": 1
+    },
+    "Q26": {
+      "doc_hit": true,
+      "facts": 1,
+      "facts_sha": "26d20abaec9b",
+      "found": 1
+    },
+    "Q27": {
+      "doc_hit": true,
+      "facts": 1,
+      "facts_sha": "87ac35226977",
+      "found": 1
+    }
+  },
+  "rule": "D20",
+  "source_results": "baseline-20261225T222411Z.json"
+}
