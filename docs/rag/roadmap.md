@@ -32,7 +32,7 @@ Theory: evaluation metrics, LLM-as-a-judge.
 
 - [x] Golden set: the evaluation set with the correct chunks marked per question (27 questions, 22 with `answer_facts` that mark chunk-level facts, see D10 and D20)
 - [x] precision@k, recall@k and groundedness computed automatically (recall@k by facts and by document: `agents/sal/tools/retrieval_metrics.py`, D20; groundedness: D18)
-- [ ] GitHub Actions blocks a change that makes quality worse (stage 1 done, D21: the gate tool and the baseline, checked on a fresh deployment; stage 2a, a separate *RAG Eval* workflow on `eval/*` branches, written in D22 and not yet run; stage 2b, groundedness in CI, pending)
+- [ ] GitHub Actions blocks a change that makes quality worse (stage 1 done, D21: the gate tool and the baseline, checked on a fresh deployment; stage 2a done, D22: a separate *RAG Eval* workflow on `eval/*` branches, passed and failed on purpose on 2026-12-28; stage 2b, groundedness in CI, pending)
 
 ### Weeks 5 and 6: governance
 Theory: chain-of-thought, Tree of Thoughts, parameters (such as temperature) by task type.
