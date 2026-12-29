@@ -73,7 +73,7 @@ TOOL_SPECS = [
                   "inputSchema": {"json": {"type": "object", "properties": {"qid": {"type": "string"}, "run": {"type": "string"}}, "required": ["qid"]}}}},
     {"toolSpec": {"name": "get_chunks", "description": "Retrieved chunks with text, document, chunk_index, rank and in_deployed_top_k (default: the retrieval run).",
                   "inputSchema": {"json": {"type": "object", "properties": {"qid": {"type": "string"}, "run": {"type": "string"}, "k": {"type": "integer"}}, "required": ["qid"]}}}},
-    {"toolSpec": {"name": "fact_ranks", "description": "For each fact the answer needs: the first rank at which a retrieved chunk contains it, or null if none does.",
+    {"toolSpec": {"name": "fact_ranks", "description": "For each fact the answer needs: the first rank at which a retrieved chunk contains it, or null if none does. For a fact that no retrieved chunk contains, in_corpus lists the document and chunk of the knowledge base where it is (an empty list: it is in no document).",
                   "inputSchema": {"json": {"type": "object", "properties": {"qid": {"type": "string"}, "run": {"type": "string"}}, "required": ["qid"]}}}},
     {"toolSpec": {"name": "compare_runs", "description": "The same question in two runs: do the top chunks and the answer differ? Runs are named 'answer' and 'retrieval'.",
                   "inputSchema": {"json": {"type": "object", "properties": {"qid": {"type": "string"}, "run_a": {"type": "string"}, "run_b": {"type": "string"}}, "required": ["qid", "run_a", "run_b"]}}}},
@@ -111,7 +111,10 @@ def _collect_chunks(name: str, result: dict) -> set:
     if name == "get_chunks":
         seen |= {(c["document"], c["chunk_index"]) for c in result.get("chunks", [])}
     elif name == "fact_ranks":
-        seen |= {(f["chunk"]["document"], f["chunk"]["chunk_index"]) for f in result.get("facts", []) if f.get("chunk")}
+        for f in result.get("facts", []):
+            if f.get("chunk"):
+                seen.add((f["chunk"]["document"], f["chunk"]["chunk_index"]))
+            seen |= {(m["document"], m["chunk_index"]) for m in (f.get("in_corpus") or [])}
     elif name == "find_in_corpus":
         seen |= {(m["document"], m["chunk_index"]) for m in result.get("matches", [])}
     elif name == "compare_runs":

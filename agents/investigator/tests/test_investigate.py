@@ -135,6 +135,11 @@ class EvidenceTests(Base):
         r = inv.investigate("Q1", self.tools(), Scripted(use(("t1", "find_in_corpus", {"text": "the free plan has no api access"})), final(found)))
         self.assertEqual(inv.verify_evidence(r), [])
 
+    def test_chunks_located_by_fact_ranks_count_as_seen(self):
+        located = {**GOOD, "evidence": [{"document": "plans.md", "chunk_index": 1, "rank": None, "note": "where the fact lives"}]}
+        r = inv.investigate("Q3", self.tools(), Scripted(use(("t1", "fact_ranks", {"qid": "Q3"})), final(located)))
+        self.assertEqual(inv.verify_evidence(r), [])
+
     def test_no_diagnosis_means_a_problem(self):
         r = inv.Report(qid="Q1", ok=False)
         self.assertEqual(inv.verify_evidence(r), ["no diagnosis"])
@@ -146,6 +151,10 @@ class GuardsAndCliTests(unittest.TestCase):
         self.assertFalse(inv.identity_matches("arn:aws:iam::123456789012:user/sal-judge"))
         self.assertFalse(inv.identity_matches("arn:aws:iam::123456789012:user/admin-investigator"))
         self.assertFalse(inv.identity_matches("arn:aws:iam::123456789012:user/investigator-admin"))
+
+    def test_the_fact_ranks_description_tells_the_model_about_in_corpus(self):
+        spec = next(t["toolSpec"] for t in inv.TOOL_SPECS if t["toolSpec"]["name"] == "fact_ranks")
+        self.assertIn("in_corpus", spec["description"])
 
     def test_tool_specs_match_the_tools(self):
         self.assertEqual([t["toolSpec"]["name"] for t in inv.TOOL_SPECS], list(ct.CaseTools.TOOL_NAMES))
