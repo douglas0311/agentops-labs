@@ -13,6 +13,7 @@ The lab is destroyed after every working session. The Terraform state is always 
 | [eval-baseline.md](eval-baseline.md) | Baseline run of the evaluation set, findings and open hypotheses |
 | [agent-design.md](agent-design.md) | Design of the investigation agent: judge rules, tools, output |
 | [runbook.md](runbook.md) | Step-by-step checklist for one lab session (deploy, upload, evaluate, destroy) |
+| [runbook-agent-identity.md](runbook-agent-identity.md) | How to create, test, rotate and remove the AWS identity of an agent (investigator, Sal) |
 | [roadmap.md](roadmap.md) | The 12-week plan with a checklist of deliverables |
 | [lessons-week-1.md](lessons-week-1.md) | Debrief of week 1: what we measured, lessons learned and decisions |
 | [observability/slos.md](observability/slos.md) | The three SLOs, why this order, error budget, four-layer architecture |
