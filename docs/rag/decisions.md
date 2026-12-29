@@ -326,7 +326,7 @@ Each entry records what was decided, why, and what was left out. Status is `Acce
 - **Open:** the AWS profile needs permission to invoke the chosen Claude model on Bedrock (IAM is changed by Douglas with the admin profile, never by the agent), and the model and inference profile have to be picked and written here when known.
 
 ## D24. Investigator v0 did not meet the criteria; v0.1 moves the corpus lookup from the model to the code
-- **Status:** Accepted (2026-12-29). The result of v0.1 is pending (see **Result of v0.1**).
+- **Status:** Accepted (2026-12-29). v0.1 did not meet the criteria either (see **Result of v0.1**); the next steps are in D25.
 - **Context:** the first real run of the criteria of D23: 9 runs (3 cases x 3), Claude Haiku 4.5 through Bedrock, prompt `beb7ea2fa713`, identity `investigator` (runbook-agent-identity.md).
 - **Result of v0 (not met, and it stays recorded like this):**
 
@@ -345,4 +345,31 @@ Each entry records what was decided, why, and what was left out. Status is `Acce
   2. There is one case where the fact is in the corpus but not retrieved. There is no case where the fact is in no document, so the `corpus` stage and the empty `in_corpus` list are covered by unit tests, not by a run with the model.
   3. One model, one run file, one corpus.
 - **Lesson:** what the code can decide, the code decides. The model skipped a deterministic lookup in 3 of 3 runs, and moving it into the tool is more reliable than asking for it in the prompt. It is also the material for the post on when to automate and when to use an agent (roadmap, weeks 11 and 12).
-- **Result of v0.1:** pending.
+- **Result of v0.1 (not met, recorded as it came):** prompt `24f12ffb7d7c`, same 9 runs, same table.
+
+  | Case | Runs passed | Stage correct | Failed criterion |
+  | --- | --- | --- | --- |
+  | Q19 | 0 of 3 | 3 of 3 | `cites`: it cited `05-plan-limits.md` chunk 0 (rank 7) and `03-error-codes.md` chunk 4, not chunk 1 of `04-api-integration-faq.md` |
+  | Q25 | 3 of 3 | 3 of 3 | none |
+  | Q05 (control) | 3 of 3 | 3 of 3 | none |
+
+  Measured: 79,701 input and 8,445 output tokens, about **$0.13** for the 9 runs (same price table, same caveat).
+  - **What the change did:** in the 3 Q19 runs the tool returned `04-api-integration-faq.md` chunk 1 to the model (it is in the set of chunks the model saw), so the change worked mechanically. The model did not cite it. The 3 runs were identical again (5 calls each).
+  - **What the model concluded instead:** the missing fact is "outside the top 3, at rank 7". That is true for one fact of three, and it points to "raise `top_k`", which D16 already showed does not complete Q19: the first fact (chunk 1 of `04-api-integration-faq.md`) is not retrieved even at `top_k` 7.
+  - **Side effect:** the new tool description changed the behaviour in another case: in Q25 the model now calls `find_in_corpus` in 3 of 3 runs (it was 0 of 9 before). The description of a tool works as part of the prompt.
+  - **Small improvement, not a pass:** in one run `ruled_out` came with reasons, not only labels.
+  - **Reading:** the problem is no longer the tool. Nothing in the prompt says that a complete diagnosis must locate **every** missing fact. The next step is in D25.
+
+## D25. Investigator v0: at most two more attempts, decided before running them
+- **Status:** Accepted (2026-12-29). Result of v0.2: pending.
+- **Context:** two runs of the criteria of D23 failed on the same case and the same criterion (`cites` in Q19), the second one after a change made after seeing data (D24). A third change made without a limit would turn the criteria into something we tune until they pass. This entry fixes the limit **before** the next run.
+- **Hypothesis (written before the run, so it can be wrong):** the agent fails Q19 because its instructions never ask it to locate every missing fact. It finds one fact at a low rank, treats it as the explanation, and does not cite where the other fact lives, even when the tool shows it.
+- **Attempt 1, v0.2: one rule in the system prompt.** No case names, no document names, no tool changes. The rule, in the same English as the rest of the prompt:
+  > A question can need several facts, and each missing fact can have a different cause. For every needed fact that was not among the deployed chunks, say where it is: its rank if a retrieved chunk has it, or, if none does, the chunk of the knowledge base that holds it. Cite that chunk. If retrieval brought a different chunk of the same document, say so. One fact found at a low rank does not explain the others.
+
+  The existing test that keeps case names out of the prompt stays and must pass. The prompt hash changes and is recorded in the result.
+- **Attempt 2, v0.3: only if v0.2 fails.** One change: the model, from Claude Haiku 4.5 to Claude Sonnet, with the prompt of v0.2 untouched. This needs the steps 3 to 6 of `runbook-agent-identity.md` with the new model variables and a different model for the denied test. The price of Sonnet is not checked yet and is written down at that moment.
+- **Stop rule:** if v0.3 also fails, v0 is recorded as **not met with Haiku and with Sonnet**, and we stop. No third change. The finding is then "the agent gets the stage right and the evidence imprecise", and the case for a script plus a narrow agent is stronger, not weaker.
+- **What does not change, in any attempt:** the criteria of D23, the table `CASES` in `run_criteria.py`, the 3 cases, 3 runs per case, the 8 tool calls cap, read-only. **Q25 and Q05 must keep passing.** A version that passes Q19 and breaks Q25 or Q05 does not count as met.
+- **Each attempt is post-hoc:** it is a change made after seeing data, and each result is written here as it came, passed or not.
+- **Result of v0.2:** pending.
