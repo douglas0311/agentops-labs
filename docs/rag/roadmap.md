@@ -54,6 +54,7 @@ Theory: chain-of-thought, Tree of Thoughts, parameters (such as temperature) by 
 
 ### Weeks 11 and 12: agents
 - [ ] Investigation agent v0, offline on result files (design and criteria: D23); v1 live after it
+- [ ] Agent or script? For each task, use the checklist (complexity, value, risk of the capabilities, cost of errors) and move to code what a script can decide; the agent keeps only what code cannot reach. Decide with the v0 numbers (agent against `fact_ranks`: tokens, seconds, cost) and record it as a decision. It is also a post, after the chapter on what an agent is.
 - [ ] Sal (judge) and Elias (support) with human in the loop
 - [ ] Minimum permissions per agent
 - [ ] A trace per step and a cost cap
