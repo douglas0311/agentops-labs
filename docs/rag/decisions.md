@@ -440,7 +440,7 @@ Each entry records what was decided, why, and what was left out. Status is `Acce
   3. **Stage `corpus` with the lab up** remains the next check.
 
 ## D27. Evaluation set: Q08 gets the fact "register a webhook URL" (found by the investigator in D26)
-- **Status:** Accepted (2026-12-29). Result: pending (the change itself is a second, separate PR).
+- **Status:** Accepted (2026-12-29). Applied the same day (see **Result**).
 - **Context:** the held-out check of D26 showed that Q08 has a needed item that was never measured. The ground truth is "REST API (JSON), webhooks, and native Zapier and Slack integrations", and `answer_facts` lists two of the three. The chunk that holds the webhooks (`04-api-integration-faq.md` chunk 4) comes at **rank 5**, outside the deployed top 3, so the real answer of the system leaves webhooks out and the retrieval metrics did not show it.
 - **Audit before deciding (read, not tuned):** for the questions with a retrieval result, the items of the ground truth that are not in `answer_facts` were looked for in the deployed top 3: Q01 (install), Q05 (spread requests, upgrade), Q17 (retry after 1 minute, smaller request, request ID), Q19 (the 100 and 500 requests per minute) and Q24 (`ledgerly-agent status`, green dot). Only Q19 has items outside the top 3, and Q19 is already a known case (its facts are in D23). Q08 is the only new gap. **Not checked:** Q21, Q22 and Q23 (no response in that retrieval run), and the ground truth was read by hand, not by a rule.
 - **Decision:**
@@ -461,4 +461,8 @@ Each entry records what was decided, why, and what was left out. Status is `Acce
   The numbers go **down**, and that is the point: the old set was missing a failure. Q08 becomes the third real incomplete answer (with Q19 and Q25). Raising `top_k` to 7 would complete Q08 and Q25 and still not Q19, which is consistent with D16.
 - **What can break, and how it is checked:** the gate refuses a run if `answer_facts` changed since the baseline, so with the old baseline the gate must **fail** on the new set (it works as designed) and with the rebuilt baseline it must **pass** on the same run. The tests of Sal and of the investigator must still pass, and the SLO text that quotes 90% retrieval hit must be updated with a note, not silently.
 - **Limits:** the choice of the fact is mine, from reading the ground truth; one more item could be argued. The audit above is by hand over part of the questions. The investigator's held-out check (D26) was run before this change, so its result stands as recorded.
-- **Result:** pending.
+- **Result (applied 2026-12-29, offline, no lab):** every predicted number came out as written.
+  - Facts found at k = 3: **30 of 34 (88.2%)**, with Q08, Q19 and Q25 incomplete. At k = 7: **33 of 34 (97.1%)**, only Q19 incomplete. Retrieval hit rate of Sal: **17 of 20 (85%)**. Baseline entry of Q08: 3 facts, 2 found.
+  - **The gate behaved as designed:** with the old baseline on the new set it failed with exactly one problem (`Q08: answer_facts changed since the baseline`, exit 1); with the rebuilt baseline, on the same saved run, it passed (20 questions, 0 problems, exit 0). The baseline file changed only in the Q08 entry (`facts` 2 to 3 and its `facts_sha`).
+  - 84 tests of Sal and 99 of the investigator pass. The SLO text does not quote a 90% retrieval hit (its 90% is the completeness target), so it was not edited. The sentence "retrieval hit is 90%" in `eval-baseline.md` describes earlier runs, measured with the previous facts, and stays as written.
+  - Files: `scripts/rag/eval/eval-set.json` (one fact added to Q08) and `scripts/rag/eval/retrieval-baseline-v1.json` (rebuilt from `baseline-20261225T222411Z.json`, in their own commit, as D21 asks).
