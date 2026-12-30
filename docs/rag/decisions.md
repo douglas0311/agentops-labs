@@ -438,3 +438,27 @@ Each entry records what was decided, why, and what was left out. Status is `Acce
   1. **The evaluation set has a gap.** Q08 `answer_facts` omits "webhooks", which the ground truth names and which is at rank 5, so the retrieval gate shows Q08 as complete when its answer is not. Adding the fact would turn Q08 into a third real incomplete case (with Q19 and Q25) and would change the retrieval baseline of D21. That is a change to the evaluation set and the gate, so it gets its own decision.
   2. **One class and one stage per case.** For v1, decide whether the diagnosis should list several findings. A change to the report format is a new decision, with new criteria written first; the cases above are not held-out for it.
   3. **Stage `corpus` with the lab up** remains the next check.
+
+## D27. Evaluation set: Q08 gets the fact "register a webhook URL" (found by the investigator in D26)
+- **Status:** Accepted (2026-12-29). Result: pending (the change itself is a second, separate PR).
+- **Context:** the held-out check of D26 showed that Q08 has a needed item that was never measured. The ground truth is "REST API (JSON), webhooks, and native Zapier and Slack integrations", and `answer_facts` lists two of the three. The chunk that holds the webhooks (`04-api-integration-faq.md` chunk 4) comes at **rank 5**, outside the deployed top 3, so the real answer of the system leaves webhooks out and the retrieval metrics did not show it.
+- **Audit before deciding (read, not tuned):** for the questions with a retrieval result, the items of the ground truth that are not in `answer_facts` were looked for in the deployed top 3: Q01 (install), Q05 (spread requests, upgrade), Q17 (retry after 1 minute, smaller request, request ID), Q19 (the 100 and 500 requests per minute) and Q24 (`ledgerly-agent status`, green dot). Only Q19 has items outside the top 3, and Q19 is already a known case (its facts are in D23). Q08 is the only new gap. **Not checked:** Q21, Q22 and Q23 (no response in that retrieval run), and the ground truth was read by hand, not by a rule.
+- **Decision:**
+  1. Add one fact to Q08 `answer_facts`: `register a webhook URL`. It is the phrase Q25 already uses for the same chunk, and it appears once in the corpus (`04-api-integration-faq.md`).
+  2. Rebuild the retrieval baseline `scripts/rag/eval/retrieval-baseline-v1.json` from the **same saved run** (`baseline-20261225T222411Z.json`) with `make-baseline --force`, as its own commit (D21, rule 3). No new run and no lab are needed, because retrieval is deterministic and the run already holds the chunks. The rule of the gate does not change: no tolerance.
+  3. The earlier decisions and numbers stay as they were written: they were measured with the previous set of facts. They are not edited.
+- **Predicted effect (computed offline on the saved run before the change; to be checked after):**
+
+  | Number | Before | After |
+  | --- | --- | --- |
+  | Facts found at k = 3 | 30 of 33 (90.9%) | 30 of 34 (88.2%) |
+  | Questions with a missing fact at k = 3 | Q19, Q25 | **Q08**, Q19, Q25 |
+  | Facts found at k = 7 | 32 of 33 (97.0%) | 33 of 34 (97.1%) |
+  | Questions with a missing fact at k = 7 | Q19 | Q19 |
+  | Retrieval hit rate of Sal (all facts in the top 3, 20 questions) | 18 of 20 (90%) | 17 of 20 (85%) |
+  | Baseline entry of Q08 | 2 of 2 facts | 2 of 3 facts (the fact "webhooks" is found only at k = 7) |
+
+  The numbers go **down**, and that is the point: the old set was missing a failure. Q08 becomes the third real incomplete answer (with Q19 and Q25). Raising `top_k` to 7 would complete Q08 and Q25 and still not Q19, which is consistent with D16.
+- **What can break, and how it is checked:** the gate refuses a run if `answer_facts` changed since the baseline, so with the old baseline the gate must **fail** on the new set (it works as designed) and with the rebuilt baseline it must **pass** on the same run. The tests of Sal and of the investigator must still pass, and the SLO text that quotes 90% retrieval hit must be updated with a note, not silently.
+- **Limits:** the choice of the fact is mine, from reading the ground truth; one more item could be argued. The audit above is by hand over part of the questions. The investigator's held-out check (D26) was run before this change, so its result stands as recorded.
+- **Result:** pending.
