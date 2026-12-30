@@ -163,6 +163,12 @@ class GuardsAndCliTests(unittest.TestCase):
         for word in ("Q19", "Q25", "Q05", "04-api", "05-plan"):
             self.assertNotIn(word, inv.SYSTEM)
 
+    def test_system_asks_to_locate_every_missing_fact(self):
+        # D25, attempt 1 (v0.2): the rule must stay in the prompt
+        flat = " ".join(inv.SYSTEM.split())
+        self.assertIn("For every needed fact that was not among the deployed chunks, say where it is", flat)
+        self.assertIn("One fact found at a low rank does not explain the others", flat)
+
     def test_dry_run_prints_the_setup_and_calls_nothing(self):
         with tempfile.TemporaryDirectory() as d:
             Path(d, "e.json").write_text("[]")
