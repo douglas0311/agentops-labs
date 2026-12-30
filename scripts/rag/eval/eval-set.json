@@ -108,7 +108,8 @@
     "corpus": "v1",
     "answer_facts": [
       "REST API that returns JSON",
-      "Zapier and Slack"
+      "Zapier and Slack",
+      "register a webhook URL"
     ]
   },
   {
