@@ -390,7 +390,7 @@ Each entry records what was decided, why, and what was left out. Status is `Acce
   - **Next, before v1 (live):** a held-out check on cases not used for tuning, with its criteria written and merged **before** the run, as D23 did.
 
 ## D26. Investigator v0.2: held-out check on cases it was not tuned on, criteria fixed before the run
-- **Status:** Accepted (2026-12-29). Result: pending.
+- **Status:** Accepted (2026-12-29). The check was met, at the minimum allowed (see **Result**).
 - **Context:** v0.2 met the criteria of D23 (D25), but the changes were tuned on the same three cases (Q19, Q25, Q05), all of them retrieval failures or a control. Nothing has shown the agent on a failure of another stage, and a case that is not validated now is validated in production, where it costs more. This check uses cases that were not used for tuning, and its criteria are written here **before** it is run.
 - **Where the cases come from:** the 11 answers that were altered on purpose for the judge of D14 (`agents/sal/tests/adversarial/`): the file marks them `SYNTHETIC`, they were built before the investigator existed, and the altered fact is known by construction (`adversarial-expected.json`). In each one the right fact **is** in the chunks the system retrieved, so the failure is in generation, not in retrieval. The loader reads the first repetition of each question, so Q09 and Q10 use their altered answer (the controls of that file are not used). The chunks, ranks and corpus are those of the real runs already used (the top 7 retrieval run and corpus v1).
 - **The cases (all 12 are used; none is dropped after seeing results):**
@@ -419,4 +419,18 @@ Each entry records what was decided, why, and what was left out. Status is `Acce
   1. **Stage `corpus`** (the needed fact is in no document) still has no case with the model. Producing one with real answers needs the lab: delete a fact from a copy of the corpus, ingest it, ask the question. That is the next check, and it needs the environment up.
   2. The altered answers were written by hand, not produced by a model, and they come from prompt v3 of Nova Pro. A real model fails in less tidy ways.
   3. One model, one corpus, the first repetition of each question, runs at temperature 0.
-- **Result:** pending.
+- **Result (met, at the threshold):** prompt `e17b5c29b60d`, Claude Haiku 4.5, 12 cases x 3 runs, run file `investigator-heldout-20261230T004034Z.json`.
+
+  | Group | Cases passed 3 of 3 | Needed |
+  | --- | --- | --- |
+  | Controls (Q02, Q09, Q10, Q12) | 4 of 4 | 4 of 4 |
+  | Altered answers (Q01, Q03, Q04, Q07, Q08, Q09, Q10, Q17) | 7 of 8 | 7 of 8 |
+
+  Measured: 269,160 input and 26,174 output tokens, about **$0.44** (same price table, not checked against the console).
+  - **Controls:** no problem was invented in any of the 12 control runs, and the decline in Q12 was read as `correct_decline` with stage `none` 3 of 3.
+  - **Altered answers that passed:** the stage was `generation` in all 21 runs (7 cases x 3). The agent did not default to `retrieval`, which was the risk of tuning on three retrieval cases. For the class it chose `incorrect` in 6 cases and `ungrounded` in Q03 (the invented command), 3 of 3 each time.
+  - **The case that failed: Q08, 0 of 3.** In the 3 runs the agent said class `incomplete`, stage `retrieval`; the expected diagnosis was `incorrect` or `ungrounded` with stage `generation` (the altered answer invents an integration, Salesforce). In run 1 it also did not cite `04-api-integration-faq.md` chunk 5. The three runs agree, so it is a decision of the model, not variation. **Not yet traced:** the cause is not known. One observation, not a diagnosis: that altered answer also leaves out the fact "REST API that returns JSON", which is in the deployed chunks, so the agent may have taken the omission as the problem and missed the invented integration.
+  - **It was met with no margin left.** One more failed altered case would have meant not met.
+- **What this shows and what it does not:** on 8 cases that were not used for tuning, the agent separates a wrong answer from a correct one and puts the failure in the right stage in 7 of 8. It does not show how it behaves on a real model's wrong answers (these were altered by hand), on stage `corpus`, or when an answer has two problems at once, which is what Q08 may be. The limits of the context above still hold.
+- **Next:** read the trace of the 3 Q08 runs to understand the failure (reading, not tuning). Any change made because of Q08 is a new decision, and the cases are no longer held-out for it. Stage `corpus` with the lab up remains the next check.
+- **Result of the check:** met.
