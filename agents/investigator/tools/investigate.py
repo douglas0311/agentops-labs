@@ -61,6 +61,10 @@ Rules:
  2. Never claim what no tool returned. Cite only chunks that a tool returned, as document and chunk_index.
  3. If a case is fine, say it is fine. Do not invent a problem.
  4. State your confidence (high, medium or low) and what you ruled out.
+ 5. A question can need several facts, and each missing fact can have a different cause. For every needed fact that was not among
+    the deployed chunks, say where it is: its rank if a retrieved chunk has it, or, if none does, the chunk of the knowledge base that
+    holds it. Cite that chunk. If retrieval brought a different chunk of the same document, say so. One fact found at a low rank
+    does not explain the others.
 
 Finish with ONE JSON object and nothing after it:
 {{"class": "...", "stage": "...", "evidence": [{{"document": "...", "chunk_index": 0, "rank": 1, "note": "..."}}],
