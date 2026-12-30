@@ -361,7 +361,7 @@ Each entry records what was decided, why, and what was left out. Status is `Acce
   - **Reading:** the problem is no longer the tool. Nothing in the prompt says that a complete diagnosis must locate **every** missing fact. The next step is in D25.
 
 ## D25. Investigator v0: at most two more attempts, decided before running them
-- **Status:** Accepted (2026-12-29). Result of v0.2: pending.
+- **Status:** Accepted (2026-12-29). v0.2 met the criteria; v0.3 (Sonnet) was not needed (see **Result of v0.2**).
 - **Context:** two runs of the criteria of D23 failed on the same case and the same criterion (`cites` in Q19), the second one after a change made after seeing data (D24). A third change made without a limit would turn the criteria into something we tune until they pass. This entry fixes the limit **before** the next run.
 - **Hypothesis (written before the run, so it can be wrong):** the agent fails Q19 because its instructions never ask it to locate every missing fact. It finds one fact at a low rank, treats it as the explanation, and does not cite where the other fact lives, even when the tool shows it.
 - **Attempt 1, v0.2: one rule in the system prompt.** No case names, no document names, no tool changes. The rule, in the same English as the rest of the prompt:
@@ -372,4 +372,19 @@ Each entry records what was decided, why, and what was left out. Status is `Acce
 - **Stop rule:** if v0.3 also fails, v0 is recorded as **not met with Haiku and with Sonnet**, and we stop. No third change. The finding is then "the agent gets the stage right and the evidence imprecise", and the case for a script plus a narrow agent is stronger, not weaker.
 - **What does not change, in any attempt:** the criteria of D23, the table `CASES` in `run_criteria.py`, the 3 cases, 3 runs per case, the 8 tool calls cap, read-only. **Q25 and Q05 must keep passing.** A version that passes Q19 and breaks Q25 or Q05 does not count as met.
 - **Each attempt is post-hoc:** it is a change made after seeing data, and each result is written here as it came, passed or not.
-- **Result of v0.2:** pending.
+- **Result of v0.2 (criteria met, after two post-hoc changes):** prompt `e17b5c29b60d`, model Claude Haiku 4.5, same 9 runs and same table as D23.
+
+  | Case | Runs passed | Stage correct |
+  | --- | --- | --- |
+  | Q19 | 3 of 3 | 3 of 3 |
+  | Q25 | 3 of 3 | 3 of 3 |
+  | Q05 (control) | 3 of 3 | 3 of 3 |
+
+  Measured: 73,368 input and 8,550 output tokens, about **$0.13** for the 9 runs (same price table, not checked against the console). The script `fact_ranks` and the agent gave the same stage in all 9 runs again.
+  - **Reading:** the rule that asks to locate every missing fact was what was missing (the hypothesis above held). v0.3 was not run; the model stays Haiku 4.5.
+  - **What this does not show:**
+    1. It is not a first-time pass. Two changes were made after seeing data: the corpus lookup moved into the code (D24) and rule 5 (this entry). The criteria and the table did not change.
+    2. The 3 cases are the same ones the changes were tuned on. The rule does not name cases or documents (a test keeps it that way), but the agent has not been seen on a case that was not used for tuning.
+    3. The 3 runs per case are not independent (temperature 0), so 3 of 3 is less evidence than three separate draws.
+    4. The known limits of D24 remain: `ruled_out` is not verified, and no run has a fact that is in no document.
+  - **Next, before v1 (live):** a held-out check on cases not used for tuning, with its criteria written and merged **before** the run, as D23 did.
