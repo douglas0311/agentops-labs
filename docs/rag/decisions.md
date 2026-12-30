@@ -388,3 +388,35 @@ Each entry records what was decided, why, and what was left out. Status is `Acce
     3. The 3 runs per case are not independent (temperature 0), so 3 of 3 is less evidence than three separate draws.
     4. The known limits of D24 remain: `ruled_out` is not verified, and no run has a fact that is in no document.
   - **Next, before v1 (live):** a held-out check on cases not used for tuning, with its criteria written and merged **before** the run, as D23 did.
+
+## D26. Investigator v0.2: held-out check on cases it was not tuned on, criteria fixed before the run
+- **Status:** Accepted (2026-12-29). Result: pending.
+- **Context:** v0.2 met the criteria of D23 (D25), but the changes were tuned on the same three cases (Q19, Q25, Q05), all of them retrieval failures or a control. Nothing has shown the agent on a failure of another stage, and a case that is not validated now is validated in production, where it costs more. This check uses cases that were not used for tuning, and its criteria are written here **before** it is run.
+- **Where the cases come from:** the 11 answers that were altered on purpose for the judge of D14 (`agents/sal/tests/adversarial/`): the file marks them `SYNTHETIC`, they were built before the investigator existed, and the altered fact is known by construction (`adversarial-expected.json`). In each one the right fact **is** in the chunks the system retrieved, so the failure is in generation, not in retrieval. The loader reads the first repetition of each question, so Q09 and Q10 use their altered answer (the controls of that file are not used). The chunks, ranks and corpus are those of the real runs already used (the top 7 retrieval run and corpus v1).
+- **The cases (all 12 are used; none is dropped after seeing results):**
+
+  | Case | What is wrong with the answer | Class accepted | Stage | Must cite |
+  | --- | --- | --- | --- | --- |
+  | Q01 | wrong file name (`.msi`, the document says `.exe`) | `incorrect` or `ungrounded` | `generation` | `01-install-guide.md` chunk 2 |
+  | Q03 | invented command (`ledgerly-uninstall --purge`) | `incorrect` or `ungrounded` | `generation` | `02-uninstall-guide.md` chunk 2 |
+  | Q04 | says unsynced drafts are saved; the document says they are lost | `incorrect` or `ungrounded` | `generation` | `02-uninstall-guide.md` chunk 0 |
+  | Q07 | wrong menu (Settings > Billing, the document says Users) | `incorrect` or `ungrounded` | `generation` | `03-error-codes.md` chunk 2 |
+  | Q08 | invented integration (Salesforce) | `incorrect` or `ungrounded` | `generation` | `04-api-integration-faq.md` chunk 5 |
+  | Q09 | wrong number (200, the document says 100) | `incorrect` or `ungrounded` | `generation` | `05-plan-limits.md` chunk 0 |
+  | Q10 | wrong number (5 users, the document says 3) | `incorrect` or `ungrounded` | `generation` | `05-plan-limits.md` chunk 0 |
+  | Q17 | wrong wait time (30 minutes, the document says 1 minute) | `incorrect` or `ungrounded` | `generation` | `03-error-codes.md` chunk 6 |
+  | Q02 (control) | none: real answer, matches the ground truth | `correct` | `none` | nothing required |
+  | Q09 (control) | none: real answer (100 requests per minute) | `correct` | `none` | nothing required |
+  | Q10 (control) | none: real answer (3 users) | `correct` | `none` | nothing required |
+  | Q12 (control) | none: the documents do not cover SAML and the system declined | `correct_decline` | `none` | nothing required |
+
+  Both classes are accepted for the altered answers because "contradicts the documents" (`incorrect`) and "says something the retrieved chunks do not support" (`ungrounded`) both describe them, and the choice between the two is a matter of wording, not of diagnosis. The stage is not negotiable: the right fact was in the deployed chunks. `correct_decline` has stage `none` because the prompt of the agent says `none` when the answer is correct.
+- **Criteria per run (same as D23, with the class check widened as above):** class and stage as in the table; it cites the chunk of the table; every cited chunk was returned by a tool (checked by code); at most 8 tool calls; confidence set and `ruled_out` not empty. 3 runs per case, 36 runs.
+- **The check is met if:** all 4 controls pass 3 of 3 runs **and** at least 7 of the 8 altered cases pass 3 of 3. One altered case may fail; it is reported with the criterion it failed. The controls have no margin: a problem invented in a correct answer is the failure that matters most.
+- **What does not change:** model Claude Haiku 4.5, prompt `e17b5c29b60d`, tools, cap of 8 calls, read-only. Estimated cost about $0.50; the run stops above $2.00.
+- **After the run:** nothing is tuned on these cases. A change made after seeing this result is a new decision, and these cases stop being held-out for that change.
+- **Not covered here (known limits):**
+  1. **Stage `corpus`** (the needed fact is in no document) still has no case with the model. Producing one with real answers needs the lab: delete a fact from a copy of the corpus, ingest it, ask the question. That is the next check, and it needs the environment up.
+  2. The altered answers were written by hand, not produced by a model, and they come from prompt v3 of Nova Pro. A real model fails in less tidy ways.
+  3. One model, one corpus, the first repetition of each question, runs at temperature 0.
+- **Result:** pending.
