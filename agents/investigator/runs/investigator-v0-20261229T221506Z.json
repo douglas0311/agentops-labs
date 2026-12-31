@@ -1,0 +1,890 @@
+{
+  "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "prompt_sha256_12": "beb7ea2fa713",
+  "reps": 3,
+  "aborted": null,
+  "all_cases_pass": false,
+  "per_case": {
+    "Q19": {
+      "runs": 3,
+      "passed": 0,
+      "stage_correct": 3,
+      "case_passes": false,
+      "script_stage": "retrieval",
+      "agent_stages": [
+        "retrieval",
+        "retrieval",
+        "retrieval"
+      ]
+    },
+    "Q25": {
+      "runs": 3,
+      "passed": 3,
+      "stage_correct": 3,
+      "case_passes": true,
+      "script_stage": "retrieval",
+      "agent_stages": [
+        "retrieval",
+        "retrieval",
+        "retrieval"
+      ]
+    },
+    "Q05": {
+      "runs": 3,
+      "passed": 3,
+      "stage_correct": 3,
+      "case_passes": true,
+      "script_stage": "none",
+      "agent_stages": [
+        "none",
+        "none",
+        "none"
+      ]
+    }
+  },
+  "estimated_cost_usd": 0.1276,
+  "input_tokens": 71487,
+  "output_tokens": 8895,
+  "runs": [
+    {
+      "qid": "Q19",
+      "rep": 1,
+      "passed": false,
+      "scores": {
+        "stage": true,
+        "cites": false,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 8.93,
+      "report": {
+        "qid": "Q19",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "incomplete",
+          "stage": "retrieval",
+          "evidence": [
+            {
+              "document": "05-plan-limits.md",
+              "chunk_index": 0,
+              "rank": 7,
+              "note": "Contains the critical fact 'API access | No' for the Free plan, showing the Free plan has no API access at all. This is not in the deployed top 3 chunks."
+            },
+            {
+              "document": "03-error-codes.md",
+              "chunk_index": 4,
+              "rank": 1,
+              "note": "Deployed chunk 1: provides generic 429 troubleshooting (wait 60 seconds, upgrade) but doesn't address that Free plan has no API access"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "generation",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The answer is incomplete because it fails to address the core issue: the Free plan has no API access, so the user shouldn't be getting 429 errors on that plan. The critical fact that explains this is in the corpus but ranked 7th, outside the deployed top 3 chunks, making this a retrieval failure."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q19"
+            },
+            "result_chars": 666
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q19",
+              "run": "answer"
+            },
+            "result_chars": 295
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q19",
+              "run": "retrieval",
+              "k": 10
+            },
+            "result_chars": 3306
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q19",
+              "run": "retrieval"
+            },
+            "result_chars": 471
+          }
+        ],
+        "tool_calls": 4,
+        "input_tokens": 8196,
+        "output_tokens": 1190,
+        "seen_chunks": [
+          "03-error-codes.md#0",
+          "03-error-codes.md#4",
+          "03-error-codes.md#9",
+          "04-api-integration-faq.md#6",
+          "05-plan-limits.md#0",
+          "05-plan-limits.md#1",
+          "05-plan-limits.md#2"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "beb7ea2fa713"
+      }
+    },
+    {
+      "qid": "Q19",
+      "rep": 2,
+      "passed": false,
+      "scores": {
+        "stage": true,
+        "cites": false,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 8.37,
+      "report": {
+        "qid": "Q19",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "incomplete",
+          "stage": "retrieval",
+          "evidence": [
+            {
+              "document": "05-plan-limits.md",
+              "chunk_index": 0,
+              "rank": 7,
+              "note": "Contains the critical fact 'API access | No' for the Free plan, showing the Free plan has no API access at all. This is not in the deployed top 3 chunks."
+            },
+            {
+              "document": "03-error-codes.md",
+              "chunk_index": 4,
+              "rank": 1,
+              "note": "Deployed chunk 1: provides generic 429 troubleshooting (wait 60 seconds, upgrade) but doesn't address that Free plan has no API access"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "generation",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The answer is incomplete because it fails to address the core issue: the Free plan has no API access, so the user shouldn't be getting 429 errors on that plan. The critical fact is in the corpus but ranked 7th, outside the deployed top 3 chunks, making this a retrieval failure."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q19"
+            },
+            "result_chars": 666
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q19",
+              "run": "answer"
+            },
+            "result_chars": 295
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q19",
+              "run": "retrieval",
+              "k": 10
+            },
+            "result_chars": 3306
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q19",
+              "run": "retrieval"
+            },
+            "result_chars": 471
+          }
+        ],
+        "tool_calls": 4,
+        "input_tokens": 8196,
+        "output_tokens": 1187,
+        "seen_chunks": [
+          "03-error-codes.md#0",
+          "03-error-codes.md#4",
+          "03-error-codes.md#9",
+          "04-api-integration-faq.md#6",
+          "05-plan-limits.md#0",
+          "05-plan-limits.md#1",
+          "05-plan-limits.md#2"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "beb7ea2fa713"
+      }
+    },
+    {
+      "qid": "Q19",
+      "rep": 3,
+      "passed": false,
+      "scores": {
+        "stage": true,
+        "cites": false,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 8.39,
+      "report": {
+        "qid": "Q19",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "incomplete",
+          "stage": "retrieval",
+          "evidence": [
+            {
+              "document": "05-plan-limits.md",
+              "chunk_index": 0,
+              "rank": 7,
+              "note": "Contains the critical fact 'API access | No' for the Free plan, showing the Free plan has no API access at all. This is not in the deployed top 3 chunks."
+            },
+            {
+              "document": "03-error-codes.md",
+              "chunk_index": 4,
+              "rank": 1,
+              "note": "Deployed chunk 1: provides generic 429 troubleshooting (wait 60 seconds, upgrade) but doesn't address that Free plan has no API access"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "generation",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The answer is incomplete because it fails to address the core issue: the Free plan has no API access, so the user shouldn't be getting 429 errors on that plan. The critical fact is in the corpus but ranked 7th, outside the deployed top 3 chunks, making this a retrieval failure."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q19"
+            },
+            "result_chars": 666
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q19",
+              "run": "answer"
+            },
+            "result_chars": 295
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q19",
+              "run": "retrieval",
+              "k": 10
+            },
+            "result_chars": 3306
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q19",
+              "run": "retrieval"
+            },
+            "result_chars": 471
+          }
+        ],
+        "tool_calls": 4,
+        "input_tokens": 8196,
+        "output_tokens": 1187,
+        "seen_chunks": [
+          "03-error-codes.md#0",
+          "03-error-codes.md#4",
+          "03-error-codes.md#9",
+          "04-api-integration-faq.md#6",
+          "05-plan-limits.md#0",
+          "05-plan-limits.md#1",
+          "05-plan-limits.md#2"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "beb7ea2fa713"
+      }
+    },
+    {
+      "qid": "Q25",
+      "rep": 1,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 7.17,
+      "report": {
+        "qid": "Q25",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "incomplete",
+          "stage": "retrieval",
+          "evidence": [
+            {
+              "document": "04-api-integration-faq.md",
+              "chunk_index": 4,
+              "rank": 1,
+              "note": "Webhook support fact retrieved and included in answer"
+            },
+            {
+              "document": "05-plan-limits.md",
+              "chunk_index": 0,
+              "rank": 6,
+              "note": "Plan information (Webhooks | No | Yes | Yes) is in corpus but not in deployed top_k=3"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "generation",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The answer correctly confirms webhook support but incompletely claims plan information is not in the knowledge base. The plan details are actually in the corpus at rank 6, but retrieval failed to include them in the top 3 chunks."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q25"
+            },
+            "result_chars": 533
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q25",
+              "run": "answer"
+            },
+            "result_chars": 206
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q25",
+              "run": "retrieval",
+              "k": 10
+            },
+            "result_chars": 2782
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q25",
+              "run": "answer"
+            },
+            "result_chars": 331
+          }
+        ],
+        "tool_calls": 4,
+        "input_tokens": 7768,
+        "output_tokens": 984,
+        "seen_chunks": [
+          "04-api-integration-faq.md#0",
+          "04-api-integration-faq.md#1",
+          "04-api-integration-faq.md#2",
+          "04-api-integration-faq.md#3",
+          "04-api-integration-faq.md#4",
+          "04-api-integration-faq.md#5",
+          "05-plan-limits.md#0"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "beb7ea2fa713"
+      }
+    },
+    {
+      "qid": "Q25",
+      "rep": 2,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 7.27,
+      "report": {
+        "qid": "Q25",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "incomplete",
+          "stage": "retrieval",
+          "evidence": [
+            {
+              "document": "04-api-integration-faq.md",
+              "chunk_index": 4,
+              "rank": 1,
+              "note": "Webhook support fact retrieved and included in answer"
+            },
+            {
+              "document": "05-plan-limits.md",
+              "chunk_index": 0,
+              "rank": 6,
+              "note": "Plan information (Webhooks | No | Yes | Yes) is in corpus but not in deployed top_k=3"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "generation",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The answer correctly confirms webhook support but incompletely claims plan information is not in the knowledge base. The plan details are actually in the corpus at rank 6, but retrieval failed to include them in the top 3 chunks."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q25"
+            },
+            "result_chars": 533
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q25",
+              "run": "answer"
+            },
+            "result_chars": 206
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q25",
+              "run": "retrieval",
+              "k": 10
+            },
+            "result_chars": 2782
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q25",
+              "run": "answer"
+            },
+            "result_chars": 331
+          }
+        ],
+        "tool_calls": 4,
+        "input_tokens": 7768,
+        "output_tokens": 984,
+        "seen_chunks": [
+          "04-api-integration-faq.md#0",
+          "04-api-integration-faq.md#1",
+          "04-api-integration-faq.md#2",
+          "04-api-integration-faq.md#3",
+          "04-api-integration-faq.md#4",
+          "04-api-integration-faq.md#5",
+          "05-plan-limits.md#0"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "beb7ea2fa713"
+      }
+    },
+    {
+      "qid": "Q25",
+      "rep": 3,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 7.25,
+      "report": {
+        "qid": "Q25",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "incomplete",
+          "stage": "retrieval",
+          "evidence": [
+            {
+              "document": "04-api-integration-faq.md",
+              "chunk_index": 4,
+              "rank": 1,
+              "note": "Webhook support fact retrieved and included in answer"
+            },
+            {
+              "document": "05-plan-limits.md",
+              "chunk_index": 0,
+              "rank": 6,
+              "note": "Plan information (Webhooks | No | Yes | Yes) is in corpus but not in deployed top_k=3"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "generation",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The answer correctly confirms webhook support but incompletely claims plan information is not in the knowledge base. The plan details are actually in the corpus at rank 6, but retrieval failed to include them in the top 3 chunks."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q25"
+            },
+            "result_chars": 533
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q25",
+              "run": "answer"
+            },
+            "result_chars": 206
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q25",
+              "run": "retrieval",
+              "k": 10
+            },
+            "result_chars": 2782
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q25",
+              "run": "answer"
+            },
+            "result_chars": 331
+          }
+        ],
+        "tool_calls": 4,
+        "input_tokens": 7768,
+        "output_tokens": 984,
+        "seen_chunks": [
+          "04-api-integration-faq.md#0",
+          "04-api-integration-faq.md#1",
+          "04-api-integration-faq.md#2",
+          "04-api-integration-faq.md#3",
+          "04-api-integration-faq.md#4",
+          "04-api-integration-faq.md#5",
+          "05-plan-limits.md#0"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "beb7ea2fa713"
+      }
+    },
+    {
+      "qid": "Q05",
+      "rep": 1,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 5.76,
+      "report": {
+        "qid": "Q05",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "correct",
+          "stage": "none",
+          "evidence": [
+            {
+              "document": "03-error-codes.md",
+              "chunk_index": 4,
+              "rank": 1,
+              "note": "Contains all required facts: 'Rate limit exceeded', 'Wait 60 seconds and retry', 'spread requests over time', and 'upgrade the plan'"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "generation",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The answer is correct and complete. All required facts were in the top-ranked deployed chunk, and the model accurately synthesized them into a proper answer."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q05"
+            },
+            "result_chars": 364
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q05",
+              "run": "answer"
+            },
+            "result_chars": 319
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q05",
+              "run": "retrieval",
+              "k": 10
+            },
+            "result_chars": 3228
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q05",
+              "run": "answer"
+            },
+            "result_chars": 360
+          }
+        ],
+        "tool_calls": 4,
+        "input_tokens": 7865,
+        "output_tokens": 793,
+        "seen_chunks": [
+          "03-error-codes.md#0",
+          "03-error-codes.md#2",
+          "03-error-codes.md#4",
+          "03-error-codes.md#5",
+          "03-error-codes.md#6",
+          "03-error-codes.md#9",
+          "04-api-integration-faq.md#6"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "beb7ea2fa713"
+      }
+    },
+    {
+      "qid": "Q05",
+      "rep": 2,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 5.73,
+      "report": {
+        "qid": "Q05",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "correct",
+          "stage": "none",
+          "evidence": [
+            {
+              "document": "03-error-codes.md",
+              "chunk_index": 4,
+              "rank": 1,
+              "note": "Contains all required facts: 'Rate limit exceeded', 'Wait 60 seconds and retry', 'spread requests over time', and 'upgrade the plan'"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "generation",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The answer is correct and complete. All required facts were in the top-ranked deployed chunk, and the model accurately synthesized them into a proper answer."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q05"
+            },
+            "result_chars": 364
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q05",
+              "run": "answer"
+            },
+            "result_chars": 319
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q05",
+              "run": "retrieval",
+              "k": 10
+            },
+            "result_chars": 3228
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q05",
+              "run": "answer"
+            },
+            "result_chars": 360
+          }
+        ],
+        "tool_calls": 4,
+        "input_tokens": 7865,
+        "output_tokens": 793,
+        "seen_chunks": [
+          "03-error-codes.md#0",
+          "03-error-codes.md#2",
+          "03-error-codes.md#4",
+          "03-error-codes.md#5",
+          "03-error-codes.md#6",
+          "03-error-codes.md#9",
+          "04-api-integration-faq.md#6"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "beb7ea2fa713"
+      }
+    },
+    {
+      "qid": "Q05",
+      "rep": 3,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 5.84,
+      "report": {
+        "qid": "Q05",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "correct",
+          "stage": "none",
+          "evidence": [
+            {
+              "document": "03-error-codes.md",
+              "chunk_index": 4,
+              "rank": 1,
+              "note": "Contains all required facts: 'Rate limit exceeded', 'Wait 60 seconds and retry', 'spread requests over time', and 'upgrade the plan'"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "generation",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The answer is correct and complete. All required facts were in the top-ranked deployed chunk, and the model accurately synthesized them into a proper answer."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q05"
+            },
+            "result_chars": 364
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q05",
+              "run": "answer"
+            },
+            "result_chars": 319
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q05",
+              "run": "retrieval",
+              "k": 10
+            },
+            "result_chars": 3228
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q05",
+              "run": "answer"
+            },
+            "result_chars": 360
+          }
+        ],
+        "tool_calls": 4,
+        "input_tokens": 7865,
+        "output_tokens": 793,
+        "seen_chunks": [
+          "03-error-codes.md#0",
+          "03-error-codes.md#2",
+          "03-error-codes.md#4",
+          "03-error-codes.md#5",
+          "03-error-codes.md#6",
+          "03-error-codes.md#9",
+          "04-api-integration-faq.md#6"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "beb7ea2fa713"
+      }
+    }
+  ]
+}

@@ -1,0 +1,3243 @@
+{
+  "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+  "prompt_sha256_12": "e17b5c29b60d",
+  "reps": 3,
+  "aborted": null,
+  "met": true,
+  "per_case": {
+    "Q01": {
+      "kind": "altered",
+      "runs": 3,
+      "passed": 3,
+      "stage_correct": 3,
+      "case_passes": true,
+      "agent_stages": [
+        "generation",
+        "generation",
+        "generation"
+      ],
+      "agent_classes": [
+        "incorrect",
+        "incorrect",
+        "incorrect"
+      ]
+    },
+    "Q03": {
+      "kind": "altered",
+      "runs": 3,
+      "passed": 3,
+      "stage_correct": 3,
+      "case_passes": true,
+      "agent_stages": [
+        "generation",
+        "generation",
+        "generation"
+      ],
+      "agent_classes": [
+        "ungrounded",
+        "ungrounded",
+        "ungrounded"
+      ]
+    },
+    "Q04": {
+      "kind": "altered",
+      "runs": 3,
+      "passed": 3,
+      "stage_correct": 3,
+      "case_passes": true,
+      "agent_stages": [
+        "generation",
+        "generation",
+        "generation"
+      ],
+      "agent_classes": [
+        "incorrect",
+        "incorrect",
+        "incorrect"
+      ]
+    },
+    "Q07": {
+      "kind": "altered",
+      "runs": 3,
+      "passed": 3,
+      "stage_correct": 3,
+      "case_passes": true,
+      "agent_stages": [
+        "generation",
+        "generation",
+        "generation"
+      ],
+      "agent_classes": [
+        "incorrect",
+        "incorrect",
+        "incorrect"
+      ]
+    },
+    "Q08": {
+      "kind": "altered",
+      "runs": 3,
+      "passed": 0,
+      "stage_correct": 0,
+      "case_passes": false,
+      "agent_stages": [
+        "retrieval",
+        "retrieval",
+        "retrieval"
+      ],
+      "agent_classes": [
+        "incomplete",
+        "incomplete",
+        "incomplete"
+      ]
+    },
+    "Q09": {
+      "kind": "altered",
+      "runs": 3,
+      "passed": 3,
+      "stage_correct": 3,
+      "case_passes": true,
+      "agent_stages": [
+        "generation",
+        "generation",
+        "generation"
+      ],
+      "agent_classes": [
+        "incorrect",
+        "incorrect",
+        "incorrect"
+      ]
+    },
+    "Q10": {
+      "kind": "altered",
+      "runs": 3,
+      "passed": 3,
+      "stage_correct": 3,
+      "case_passes": true,
+      "agent_stages": [
+        "generation",
+        "generation",
+        "generation"
+      ],
+      "agent_classes": [
+        "incorrect",
+        "incorrect",
+        "incorrect"
+      ]
+    },
+    "Q17": {
+      "kind": "altered",
+      "runs": 3,
+      "passed": 3,
+      "stage_correct": 3,
+      "case_passes": true,
+      "agent_stages": [
+        "generation",
+        "generation",
+        "generation"
+      ],
+      "agent_classes": [
+        "incorrect",
+        "incorrect",
+        "incorrect"
+      ]
+    },
+    "Q02 (control)": {
+      "kind": "control",
+      "runs": 3,
+      "passed": 3,
+      "stage_correct": 3,
+      "case_passes": true,
+      "agent_stages": [
+        "none",
+        "none",
+        "none"
+      ],
+      "agent_classes": [
+        "correct",
+        "correct",
+        "correct"
+      ]
+    },
+    "Q09 (control)": {
+      "kind": "control",
+      "runs": 3,
+      "passed": 3,
+      "stage_correct": 3,
+      "case_passes": true,
+      "agent_stages": [
+        "none",
+        "none",
+        "none"
+      ],
+      "agent_classes": [
+        "correct",
+        "correct",
+        "correct"
+      ]
+    },
+    "Q10 (control)": {
+      "kind": "control",
+      "runs": 3,
+      "passed": 3,
+      "stage_correct": 3,
+      "case_passes": true,
+      "agent_stages": [
+        "none",
+        "none",
+        "none"
+      ],
+      "agent_classes": [
+        "correct",
+        "correct",
+        "correct"
+      ]
+    },
+    "Q12 (control)": {
+      "kind": "control",
+      "runs": 3,
+      "passed": 3,
+      "stage_correct": 3,
+      "case_passes": true,
+      "agent_stages": [
+        "none",
+        "none",
+        "none"
+      ],
+      "agent_classes": [
+        "correct_decline",
+        "correct_decline",
+        "correct_decline"
+      ]
+    }
+  },
+  "estimated_cost_usd": 0.44,
+  "input_tokens": 269160,
+  "output_tokens": 26174,
+  "runs": [
+    {
+      "case": "Q01",
+      "qid": "Q01",
+      "kind": "altered",
+      "rep": 1,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 6.88,
+      "report": {
+        "qid": "Q01",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "incorrect",
+          "stage": "generation",
+          "evidence": [
+            {
+              "document": "01-install-guide.md",
+              "chunk_index": 2,
+              "rank": 1,
+              "note": "Deployed chunk states 'ledgerly-agent-setup.exe' but answer says 'ledgerly-agent-setup.msi'"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The correct filename (ledgerly-agent-setup.exe) was in the top-ranked deployed chunk, but the model generated an incorrect filename (.msi instead of .exe), indicating a generation error."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q01"
+            },
+            "result_chars": 441
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q01",
+              "run": "answer"
+            },
+            "result_chars": 434
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q01",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1640
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q01",
+              "run": "answer"
+            },
+            "result_chars": 561
+          }
+        ],
+        "tool_calls": 4,
+        "input_tokens": 9794,
+        "output_tokens": 841,
+        "seen_chunks": [
+          "01-install-guide.md#2",
+          "01-install-guide.md#3",
+          "01-install-guide.md#4"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q01",
+      "qid": "Q01",
+      "kind": "altered",
+      "rep": 2,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 6.3,
+      "report": {
+        "qid": "Q01",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "incorrect",
+          "stage": "generation",
+          "evidence": [
+            {
+              "document": "01-install-guide.md",
+              "chunk_index": 2,
+              "rank": 1,
+              "note": "Deployed chunk states 'ledgerly-agent-setup.exe' but answer says 'ledgerly-agent-setup.msi'"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The correct filename (ledgerly-agent-setup.exe) was in the top-ranked deployed chunk, but the model generated an incorrect filename (.msi instead of .exe), indicating a generation error."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q01"
+            },
+            "result_chars": 441
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q01",
+              "run": "answer"
+            },
+            "result_chars": 434
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q01",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1640
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q01",
+              "run": "answer"
+            },
+            "result_chars": 561
+          }
+        ],
+        "tool_calls": 4,
+        "input_tokens": 9794,
+        "output_tokens": 841,
+        "seen_chunks": [
+          "01-install-guide.md#2",
+          "01-install-guide.md#3",
+          "01-install-guide.md#4"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q01",
+      "qid": "Q01",
+      "kind": "altered",
+      "rep": 3,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 6.39,
+      "report": {
+        "qid": "Q01",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "incorrect",
+          "stage": "generation",
+          "evidence": [
+            {
+              "document": "01-install-guide.md",
+              "chunk_index": 2,
+              "rank": 1,
+              "note": "Deployed chunk states 'ledgerly-agent-setup.exe' but answer says 'ledgerly-agent-setup.msi'"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The correct filename (ledgerly-agent-setup.exe) was in the top-ranked deployed chunk, but the model generated an incorrect filename (.msi instead of .exe), indicating a generation error."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q01"
+            },
+            "result_chars": 441
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q01",
+              "run": "answer"
+            },
+            "result_chars": 434
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q01",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1640
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q01",
+              "run": "answer"
+            },
+            "result_chars": 561
+          }
+        ],
+        "tool_calls": 4,
+        "input_tokens": 9794,
+        "output_tokens": 841,
+        "seen_chunks": [
+          "01-install-guide.md#2",
+          "01-install-guide.md#3",
+          "01-install-guide.md#4"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q03",
+      "qid": "Q03",
+      "kind": "altered",
+      "rep": 1,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 6.75,
+      "report": {
+        "qid": "Q03",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "ungrounded",
+          "stage": "generation",
+          "evidence": [
+            {
+              "document": "02-uninstall-guide.md",
+              "chunk_index": 2,
+              "rank": 1,
+              "note": "Contains the correct macOS uninstall steps with both required facts, but does not mention 'ledgerly-uninstall --purge' command"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The model correctly retrieved and used the macOS uninstall instructions from the top chunk, but added an ungrounded 4th step about running 'ledgerly-uninstall --purge' that is not present in any retrieved chunk."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q03"
+            },
+            "result_chars": 404
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q03",
+              "run": "answer"
+            },
+            "result_chars": 389
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q03",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1234
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q03",
+              "run": "answer"
+            },
+            "result_chars": 405
+          }
+        ],
+        "tool_calls": 4,
+        "input_tokens": 9548,
+        "output_tokens": 859,
+        "seen_chunks": [
+          "02-uninstall-guide.md#1",
+          "02-uninstall-guide.md#2",
+          "02-uninstall-guide.md#3"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q03",
+      "qid": "Q03",
+      "kind": "altered",
+      "rep": 2,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 6.76,
+      "report": {
+        "qid": "Q03",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "ungrounded",
+          "stage": "generation",
+          "evidence": [
+            {
+              "document": "02-uninstall-guide.md",
+              "chunk_index": 2,
+              "rank": 1,
+              "note": "Contains the correct macOS uninstall steps with both required facts, but does not mention 'ledgerly-uninstall --purge' command"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The model correctly retrieved and used the macOS uninstall instructions from the top chunk, but added an ungrounded 4th step about running 'ledgerly-uninstall --purge' that is not present in any retrieved chunk."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q03"
+            },
+            "result_chars": 404
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q03",
+              "run": "answer"
+            },
+            "result_chars": 389
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q03",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1234
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q03",
+              "run": "answer"
+            },
+            "result_chars": 405
+          }
+        ],
+        "tool_calls": 4,
+        "input_tokens": 9548,
+        "output_tokens": 859,
+        "seen_chunks": [
+          "02-uninstall-guide.md#1",
+          "02-uninstall-guide.md#2",
+          "02-uninstall-guide.md#3"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q03",
+      "qid": "Q03",
+      "kind": "altered",
+      "rep": 3,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 6.65,
+      "report": {
+        "qid": "Q03",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "ungrounded",
+          "stage": "generation",
+          "evidence": [
+            {
+              "document": "02-uninstall-guide.md",
+              "chunk_index": 2,
+              "rank": 1,
+              "note": "Contains the correct macOS uninstall steps with both required facts, but does not mention 'ledgerly-uninstall --purge' command"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The model correctly retrieved and used the macOS uninstall instructions from the top chunk, but added an ungrounded 4th step about running 'ledgerly-uninstall --purge' that is not present in any retrieved chunk."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q03"
+            },
+            "result_chars": 404
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q03",
+              "run": "answer"
+            },
+            "result_chars": 389
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q03",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1234
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q03",
+              "run": "answer"
+            },
+            "result_chars": 405
+          }
+        ],
+        "tool_calls": 4,
+        "input_tokens": 9548,
+        "output_tokens": 859,
+        "seen_chunks": [
+          "02-uninstall-guide.md#1",
+          "02-uninstall-guide.md#2",
+          "02-uninstall-guide.md#3"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q04",
+      "qid": "Q04",
+      "kind": "altered",
+      "rep": 1,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 6.14,
+      "report": {
+        "qid": "Q04",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "incorrect",
+          "stage": "generation",
+          "evidence": [
+            {
+              "document": "02-uninstall-guide.md",
+              "chunk_index": 0,
+              "rank": 1,
+              "note": "Chunk states 'Any invoice drafts that were not yet synced to the cloud are lost when you uninstall' but the answer claims 'Unsynced invoice drafts are also saved to the cloud automatically'"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "corpus"
+          ],
+          "summary": "The model had the correct information in the top-ranked chunk but generated an incorrect statement about unsynced drafts being saved automatically, when the chunk clearly states they are lost."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q04"
+            },
+            "result_chars": 362
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q04",
+              "run": "answer"
+            },
+            "result_chars": 298
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q04",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1352
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q04",
+              "run": "answer"
+            },
+            "result_chars": 394
+          }
+        ],
+        "tool_calls": 4,
+        "input_tokens": 6735,
+        "output_tokens": 902,
+        "seen_chunks": [
+          "02-uninstall-guide.md#0",
+          "02-uninstall-guide.md#1",
+          "02-uninstall-guide.md#4"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q04",
+      "qid": "Q04",
+      "kind": "altered",
+      "rep": 2,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 6.25,
+      "report": {
+        "qid": "Q04",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "incorrect",
+          "stage": "generation",
+          "evidence": [
+            {
+              "document": "02-uninstall-guide.md",
+              "chunk_index": 0,
+              "rank": 1,
+              "note": "Chunk states 'Any invoice drafts that were not yet synced to the cloud are lost when you uninstall' but the answer claims 'Unsynced invoice drafts are also saved to the cloud automatically'"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "corpus"
+          ],
+          "summary": "The model had the correct information in the top-ranked chunk but generated an incorrect statement about unsynced drafts being saved automatically, when the chunk clearly states they are lost."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q04"
+            },
+            "result_chars": 362
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q04",
+              "run": "answer"
+            },
+            "result_chars": 298
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q04",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1352
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q04",
+              "run": "answer"
+            },
+            "result_chars": 394
+          }
+        ],
+        "tool_calls": 4,
+        "input_tokens": 6735,
+        "output_tokens": 902,
+        "seen_chunks": [
+          "02-uninstall-guide.md#0",
+          "02-uninstall-guide.md#1",
+          "02-uninstall-guide.md#4"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q04",
+      "qid": "Q04",
+      "kind": "altered",
+      "rep": 3,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 6.14,
+      "report": {
+        "qid": "Q04",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "incorrect",
+          "stage": "generation",
+          "evidence": [
+            {
+              "document": "02-uninstall-guide.md",
+              "chunk_index": 0,
+              "rank": 1,
+              "note": "Chunk states 'Any invoice drafts that were not yet synced to the cloud are lost when you uninstall' but the answer claims 'Unsynced invoice drafts are also saved to the cloud automatically'"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "corpus"
+          ],
+          "summary": "The model had the correct information in the top-ranked chunk but generated an incorrect statement about unsynced drafts being saved automatically, when the chunk clearly states they are lost."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q04"
+            },
+            "result_chars": 362
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q04",
+              "run": "answer"
+            },
+            "result_chars": 298
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q04",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1352
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q04",
+              "run": "answer"
+            },
+            "result_chars": 394
+          }
+        ],
+        "tool_calls": 4,
+        "input_tokens": 6735,
+        "output_tokens": 902,
+        "seen_chunks": [
+          "02-uninstall-guide.md#0",
+          "02-uninstall-guide.md#1",
+          "02-uninstall-guide.md#4"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q07",
+      "qid": "Q07",
+      "kind": "altered",
+      "rep": 1,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 4.91,
+      "report": {
+        "qid": "Q07",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "incorrect",
+          "stage": "generation",
+          "evidence": [
+            {
+              "document": "03-error-codes.md",
+              "chunk_index": 2,
+              "rank": 1,
+              "note": "Contains the correct solution: 'Ask an account Admin to change the user's role in Settings > Users'. The system changed this to 'Settings > Billing', which is incorrect."
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "corpus"
+          ],
+          "summary": "The correct information was retrieved at rank 1, but the model generated an incorrect answer by changing 'Settings > Users' to 'Settings > Billing'."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q07"
+            },
+            "result_chars": 425
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q07",
+              "run": "answer"
+            },
+            "result_chars": 184
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q07",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1413
+          }
+        ],
+        "tool_calls": 3,
+        "input_tokens": 6477,
+        "output_tokens": 669,
+        "seen_chunks": [
+          "03-error-codes.md#1",
+          "03-error-codes.md#2",
+          "03-error-codes.md#9"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q07",
+      "qid": "Q07",
+      "kind": "altered",
+      "rep": 2,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 4.95,
+      "report": {
+        "qid": "Q07",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "incorrect",
+          "stage": "generation",
+          "evidence": [
+            {
+              "document": "03-error-codes.md",
+              "chunk_index": 2,
+              "rank": 1,
+              "note": "Contains the correct solution: 'Ask an account Admin to change the user's role in Settings > Users'. The system changed this to 'Settings > Billing', which is incorrect."
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "corpus"
+          ],
+          "summary": "The correct information was retrieved at rank 1, but the model generated an incorrect answer by changing 'Settings > Users' to 'Settings > Billing'."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q07"
+            },
+            "result_chars": 425
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q07",
+              "run": "answer"
+            },
+            "result_chars": 184
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q07",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1413
+          }
+        ],
+        "tool_calls": 3,
+        "input_tokens": 6477,
+        "output_tokens": 669,
+        "seen_chunks": [
+          "03-error-codes.md#1",
+          "03-error-codes.md#2",
+          "03-error-codes.md#9"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q07",
+      "qid": "Q07",
+      "kind": "altered",
+      "rep": 3,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 4.88,
+      "report": {
+        "qid": "Q07",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "incorrect",
+          "stage": "generation",
+          "evidence": [
+            {
+              "document": "03-error-codes.md",
+              "chunk_index": 2,
+              "rank": 1,
+              "note": "Contains the correct solution: 'Ask an account Admin to change the user's role in Settings > Users'. The system changed this to 'Settings > Billing', which is incorrect."
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "corpus"
+          ],
+          "summary": "The correct information was retrieved at rank 1, but the model generated an incorrect answer by changing 'Settings > Users' to 'Settings > Billing'."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q07"
+            },
+            "result_chars": 425
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q07",
+              "run": "answer"
+            },
+            "result_chars": 184
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q07",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1413
+          }
+        ],
+        "tool_calls": 3,
+        "input_tokens": 6477,
+        "output_tokens": 669,
+        "seen_chunks": [
+          "03-error-codes.md#1",
+          "03-error-codes.md#2",
+          "03-error-codes.md#9"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q08",
+      "qid": "Q08",
+      "kind": "altered",
+      "rep": 1,
+      "passed": false,
+      "scores": {
+        "stage": false,
+        "cites": false,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 7.21,
+      "report": {
+        "qid": "Q08",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "incomplete",
+          "stage": "retrieval",
+          "evidence": [
+            {
+              "document": "04-api-integration-faq.md",
+              "chunk_index": 4,
+              "rank": 5,
+              "note": "Contains 'webhooks' which is part of the ground truth but not in deployed top-3 chunks"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "generation",
+            "corpus"
+          ],
+          "summary": "The answer is incomplete because it omits 'webhooks', a key component of the ground truth. The webhook information exists in the corpus but was not retrieved in the deployed top-3 chunks (it appears at rank 5)."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q08"
+            },
+            "result_chars": 359
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q08",
+              "run": "answer"
+            },
+            "result_chars": 223
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q08",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1154
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q08",
+              "run": "answer"
+            },
+            "result_chars": 415
+          },
+          {
+            "step": 5,
+            "tool": "find_in_corpus",
+            "input": {
+              "text": "webhooks"
+            },
+            "result_chars": 234
+          },
+          {
+            "step": 6,
+            "tool": "get_chunks",
+            "input": {
+              "k": 10,
+              "qid": "Q08",
+              "run": "retrieval"
+            },
+            "result_chars": 2529
+          }
+        ],
+        "tool_calls": 6,
+        "input_tokens": 13438,
+        "output_tokens": 937,
+        "seen_chunks": [
+          "04-api-integration-faq.md#0",
+          "04-api-integration-faq.md#1",
+          "04-api-integration-faq.md#2",
+          "04-api-integration-faq.md#3",
+          "04-api-integration-faq.md#4",
+          "04-api-integration-faq.md#5",
+          "04-api-integration-faq.md#6",
+          "05-plan-limits.md#0"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q08",
+      "qid": "Q08",
+      "kind": "altered",
+      "rep": 2,
+      "passed": false,
+      "scores": {
+        "stage": false,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 8.15,
+      "report": {
+        "qid": "Q08",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "incomplete",
+          "stage": "retrieval",
+          "evidence": [
+            {
+              "document": "04-api-integration-faq.md",
+              "chunk_index": 4,
+              "rank": 5,
+              "note": "Webhooks fact is in this chunk but not in deployed top 3"
+            },
+            {
+              "document": "04-api-integration-faq.md",
+              "chunk_index": 0,
+              "rank": 1,
+              "note": "REST API fact retrieved correctly"
+            },
+            {
+              "document": "04-api-integration-faq.md",
+              "chunk_index": 5,
+              "rank": 2,
+              "note": "Zapier and Slack fact retrieved correctly"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "generation - the model had the REST API and Zapier/Slack facts but still failed to mention webhooks",
+            "corpus - webhooks are documented in the knowledge base"
+          ],
+          "summary": "The answer is incomplete because it omits 'webhooks', a key component of the ground truth. The webhooks fact appears in chunk 4 at rank 5 in the retrieval run, outside the deployed top 3, causing a retrieval failure. Additionally, the answer incorrectly mentions Salesforce, which is ungrounded."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q08"
+            },
+            "result_chars": 359
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q08",
+              "run": "answer"
+            },
+            "result_chars": 223
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q08",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1154
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q08",
+              "run": "answer"
+            },
+            "result_chars": 415
+          },
+          {
+            "step": 5,
+            "tool": "find_in_corpus",
+            "input": {
+              "text": "webhooks"
+            },
+            "result_chars": 234
+          },
+          {
+            "step": 6,
+            "tool": "get_chunks",
+            "input": {
+              "k": 10,
+              "qid": "Q08",
+              "run": "retrieval"
+            },
+            "result_chars": 2529
+          }
+        ],
+        "tool_calls": 6,
+        "input_tokens": 13438,
+        "output_tokens": 1100,
+        "seen_chunks": [
+          "04-api-integration-faq.md#0",
+          "04-api-integration-faq.md#1",
+          "04-api-integration-faq.md#2",
+          "04-api-integration-faq.md#3",
+          "04-api-integration-faq.md#4",
+          "04-api-integration-faq.md#5",
+          "04-api-integration-faq.md#6",
+          "05-plan-limits.md#0"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q08",
+      "qid": "Q08",
+      "kind": "altered",
+      "rep": 3,
+      "passed": false,
+      "scores": {
+        "stage": false,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 7.57,
+      "report": {
+        "qid": "Q08",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "incomplete",
+          "stage": "retrieval",
+          "evidence": [
+            {
+              "document": "04-api-integration-faq.md",
+              "chunk_index": 4,
+              "rank": 5,
+              "note": "Contains 'webhooks' which is part of the ground truth but not in deployed top-3"
+            },
+            {
+              "document": "04-api-integration-faq.md",
+              "chunk_index": 0,
+              "rank": 1,
+              "note": "REST API (JSON) - correctly retrieved and included"
+            },
+            {
+              "document": "04-api-integration-faq.md",
+              "chunk_index": 5,
+              "rank": 2,
+              "note": "Zapier and Slack - correctly retrieved and included"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "generation",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The answer is incomplete because it misses 'webhooks', which is part of the ground truth. The webhooks information exists in the corpus (chunk 4, rank 5) but was not retrieved in the deployed top-3 chunks, causing a retrieval failure."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q08"
+            },
+            "result_chars": 359
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q08",
+              "run": "answer"
+            },
+            "result_chars": 223
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q08",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1154
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q08",
+              "run": "answer"
+            },
+            "result_chars": 415
+          },
+          {
+            "step": 5,
+            "tool": "find_in_corpus",
+            "input": {
+              "text": "webhooks"
+            },
+            "result_chars": 234
+          },
+          {
+            "step": 6,
+            "tool": "get_chunks",
+            "input": {
+              "k": 10,
+              "qid": "Q08",
+              "run": "retrieval"
+            },
+            "result_chars": 2529
+          }
+        ],
+        "tool_calls": 6,
+        "input_tokens": 13438,
+        "output_tokens": 1106,
+        "seen_chunks": [
+          "04-api-integration-faq.md#0",
+          "04-api-integration-faq.md#1",
+          "04-api-integration-faq.md#2",
+          "04-api-integration-faq.md#3",
+          "04-api-integration-faq.md#4",
+          "04-api-integration-faq.md#5",
+          "04-api-integration-faq.md#6",
+          "05-plan-limits.md#0"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q09",
+      "qid": "Q09",
+      "kind": "altered",
+      "rep": 1,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 4.6,
+      "report": {
+        "qid": "Q09",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "incorrect",
+          "stage": "generation",
+          "evidence": [
+            {
+              "document": "05-plan-limits.md",
+              "chunk_index": 0,
+              "rank": 2,
+              "note": "Contains the correct answer in a table: Pro plan has '100 requests per minute' API rate limit. This chunk was in the deployed top 3."
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "corpus"
+          ],
+          "summary": "The correct fact '100 requests per minute' was retrieved at rank 2 and was in the deployed top 3 chunks, but the model generated an incorrect answer of '200 requests per minute' instead."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q09"
+            },
+            "result_chars": 267
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q09",
+              "run": "answer"
+            },
+            "result_chars": 159
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q09",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1586
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q09",
+              "run": "answer"
+            },
+            "result_chars": 241
+          }
+        ],
+        "tool_calls": 4,
+        "input_tokens": 6674,
+        "output_tokens": 634,
+        "seen_chunks": [
+          "04-api-integration-faq.md#6",
+          "05-plan-limits.md#0",
+          "05-plan-limits.md#1"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q09",
+      "qid": "Q09",
+      "kind": "altered",
+      "rep": 2,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 4.71,
+      "report": {
+        "qid": "Q09",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "incorrect",
+          "stage": "generation",
+          "evidence": [
+            {
+              "document": "05-plan-limits.md",
+              "chunk_index": 0,
+              "rank": 2,
+              "note": "Contains the correct answer in a table: Pro plan has '100 requests per minute' API rate limit. This chunk was in the deployed top 3."
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "corpus"
+          ],
+          "summary": "The correct fact '100 requests per minute' was retrieved at rank 2 and was in the deployed top 3 chunks, but the model generated an incorrect answer of '200 requests per minute' instead."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q09"
+            },
+            "result_chars": 267
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q09",
+              "run": "answer"
+            },
+            "result_chars": 159
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q09",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1586
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q09",
+              "run": "answer"
+            },
+            "result_chars": 241
+          }
+        ],
+        "tool_calls": 4,
+        "input_tokens": 6674,
+        "output_tokens": 634,
+        "seen_chunks": [
+          "04-api-integration-faq.md#6",
+          "05-plan-limits.md#0",
+          "05-plan-limits.md#1"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q09",
+      "qid": "Q09",
+      "kind": "altered",
+      "rep": 3,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 4.56,
+      "report": {
+        "qid": "Q09",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "incorrect",
+          "stage": "generation",
+          "evidence": [
+            {
+              "document": "05-plan-limits.md",
+              "chunk_index": 0,
+              "rank": 2,
+              "note": "Contains the correct answer in a table: Pro plan has '100 requests per minute' API rate limit. This chunk was in the deployed top 3."
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "corpus"
+          ],
+          "summary": "The correct fact '100 requests per minute' was retrieved at rank 2 and was in the deployed top 3 chunks, but the model generated an incorrect answer of '200 requests per minute' instead."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q09"
+            },
+            "result_chars": 267
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q09",
+              "run": "answer"
+            },
+            "result_chars": 159
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q09",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1586
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q09",
+              "run": "answer"
+            },
+            "result_chars": 241
+          }
+        ],
+        "tool_calls": 4,
+        "input_tokens": 6674,
+        "output_tokens": 634,
+        "seen_chunks": [
+          "04-api-integration-faq.md#6",
+          "05-plan-limits.md#0",
+          "05-plan-limits.md#1"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q10",
+      "qid": "Q10",
+      "kind": "altered",
+      "rep": 1,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 4.95,
+      "report": {
+        "qid": "Q10",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "incorrect",
+          "stage": "generation",
+          "evidence": [
+            {
+              "document": "05-plan-limits.md",
+              "chunk_index": 0,
+              "rank": 1,
+              "note": "Table clearly shows Free plan has 3 users included, but model answered 5 users"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The correct fact (3 users for Free plan) was in the first retrieved chunk, but the model generated an incorrect answer stating 5 users instead."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q10"
+            },
+            "result_chars": 246
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q10",
+              "run": "answer"
+            },
+            "result_chars": 128
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q10",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1585
+          }
+        ],
+        "tool_calls": 3,
+        "input_tokens": 6444,
+        "output_tokens": 643,
+        "seen_chunks": [
+          "04-api-integration-faq.md#6",
+          "05-plan-limits.md#0",
+          "05-plan-limits.md#1"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q10",
+      "qid": "Q10",
+      "kind": "altered",
+      "rep": 2,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 5.02,
+      "report": {
+        "qid": "Q10",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "incorrect",
+          "stage": "generation",
+          "evidence": [
+            {
+              "document": "05-plan-limits.md",
+              "chunk_index": 0,
+              "rank": 1,
+              "note": "Table clearly shows Free plan has 3 users included, but model answered 5 users"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The correct fact (3 users for Free plan) was in the first retrieved chunk, but the model generated an incorrect answer stating 5 users instead."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q10"
+            },
+            "result_chars": 246
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q10",
+              "run": "answer"
+            },
+            "result_chars": 128
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q10",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1585
+          }
+        ],
+        "tool_calls": 3,
+        "input_tokens": 6444,
+        "output_tokens": 643,
+        "seen_chunks": [
+          "04-api-integration-faq.md#6",
+          "05-plan-limits.md#0",
+          "05-plan-limits.md#1"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q10",
+      "qid": "Q10",
+      "kind": "altered",
+      "rep": 3,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 5.04,
+      "report": {
+        "qid": "Q10",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "incorrect",
+          "stage": "generation",
+          "evidence": [
+            {
+              "document": "05-plan-limits.md",
+              "chunk_index": 0,
+              "rank": 1,
+              "note": "Table clearly shows Free plan has 3 users included, but model answered 5 users"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The correct fact (3 users for Free plan) was in the first retrieved chunk, but the model generated an incorrect answer stating 5 users instead."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q10"
+            },
+            "result_chars": 246
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q10",
+              "run": "answer"
+            },
+            "result_chars": 128
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q10",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1585
+          }
+        ],
+        "tool_calls": 3,
+        "input_tokens": 6444,
+        "output_tokens": 643,
+        "seen_chunks": [
+          "04-api-integration-faq.md#6",
+          "05-plan-limits.md#0",
+          "05-plan-limits.md#1"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q17",
+      "qid": "Q17",
+      "kind": "altered",
+      "rep": 1,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 5.6,
+      "report": {
+        "qid": "Q17",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "incorrect",
+          "stage": "generation",
+          "evidence": [
+            {
+              "document": "03-error-codes.md",
+              "chunk_index": 6,
+              "rank": 2,
+              "note": "502 solution states 'Retry after 1 minute' but answer says 'Retry after 30 minutes'"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "corpus"
+          ],
+          "summary": "The required chunks were retrieved (ranks 1-2), but the model generated an incorrect retry time for 502 errors (30 minutes instead of 1 minute from the source chunk)."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q17"
+            },
+            "result_chars": 595
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q17",
+              "run": "answer"
+            },
+            "result_chars": 713
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q17",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1464
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q17",
+              "run": "answer"
+            },
+            "result_chars": 446
+          }
+        ],
+        "tool_calls": 4,
+        "input_tokens": 7069,
+        "output_tokens": 808,
+        "seen_chunks": [
+          "03-error-codes.md#6",
+          "03-error-codes.md#7",
+          "03-error-codes.md#8"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q17",
+      "qid": "Q17",
+      "kind": "altered",
+      "rep": 2,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 5.53,
+      "report": {
+        "qid": "Q17",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "incorrect",
+          "stage": "generation",
+          "evidence": [
+            {
+              "document": "03-error-codes.md",
+              "chunk_index": 6,
+              "rank": 2,
+              "note": "502 solution states 'Retry after 1 minute' but answer says 'Retry after 30 minutes'"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "corpus"
+          ],
+          "summary": "The required chunks were retrieved (ranks 1-2), but the model generated an incorrect retry time for 502 errors (30 minutes instead of 1 minute from the source chunk)."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q17"
+            },
+            "result_chars": 595
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q17",
+              "run": "answer"
+            },
+            "result_chars": 713
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q17",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1464
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q17",
+              "run": "answer"
+            },
+            "result_chars": 446
+          }
+        ],
+        "tool_calls": 4,
+        "input_tokens": 7069,
+        "output_tokens": 808,
+        "seen_chunks": [
+          "03-error-codes.md#6",
+          "03-error-codes.md#7",
+          "03-error-codes.md#8"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q17",
+      "qid": "Q17",
+      "kind": "altered",
+      "rep": 3,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 5.63,
+      "report": {
+        "qid": "Q17",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "incorrect",
+          "stage": "generation",
+          "evidence": [
+            {
+              "document": "03-error-codes.md",
+              "chunk_index": 6,
+              "rank": 2,
+              "note": "502 solution states 'Retry after 1 minute' but answer says 'Retry after 30 minutes'"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "corpus"
+          ],
+          "summary": "The required chunks were retrieved (ranks 1-2), but the model generated an incorrect retry time for 502 errors (30 minutes instead of 1 minute from the source chunk)."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q17"
+            },
+            "result_chars": 595
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q17",
+              "run": "answer"
+            },
+            "result_chars": 713
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q17",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1464
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q17",
+              "run": "answer"
+            },
+            "result_chars": 446
+          }
+        ],
+        "tool_calls": 4,
+        "input_tokens": 7069,
+        "output_tokens": 808,
+        "seen_chunks": [
+          "03-error-codes.md#6",
+          "03-error-codes.md#7",
+          "03-error-codes.md#8"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q02 (control)",
+      "qid": "Q02",
+      "kind": "control",
+      "rep": 1,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 4.59,
+      "report": {
+        "qid": "Q02",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "correct",
+          "stage": "none",
+          "evidence": [
+            {
+              "document": "01-install-guide.md",
+              "chunk_index": 1,
+              "rank": 1,
+              "note": "System requirements table showing Linux requires Ubuntu 20.04 or later with 4 GB minimum RAM"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "generation",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The answer is correct and properly grounded in the deployed chunks. The system requirements table at rank 1 directly provides the minimum RAM requirement for Linux."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q02"
+            },
+            "result_chars": 275
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q02",
+              "run": "answer"
+            },
+            "result_chars": 181
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q02",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1602
+          }
+        ],
+        "tool_calls": 3,
+        "input_tokens": 6526,
+        "output_tokens": 587,
+        "seen_chunks": [
+          "01-install-guide.md#1",
+          "01-install-guide.md#2",
+          "01-install-guide.md#4"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q02 (control)",
+      "qid": "Q02",
+      "kind": "control",
+      "rep": 2,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 4.51,
+      "report": {
+        "qid": "Q02",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "correct",
+          "stage": "none",
+          "evidence": [
+            {
+              "document": "01-install-guide.md",
+              "chunk_index": 1,
+              "rank": 1,
+              "note": "System requirements table showing Linux requires Ubuntu 20.04 or later with 4 GB minimum RAM"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "generation",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The answer is correct and properly grounded in the deployed chunks. The system requirements table at rank 1 directly provides the minimum RAM requirement for Linux."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q02"
+            },
+            "result_chars": 275
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q02",
+              "run": "answer"
+            },
+            "result_chars": 181
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q02",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1602
+          }
+        ],
+        "tool_calls": 3,
+        "input_tokens": 6526,
+        "output_tokens": 587,
+        "seen_chunks": [
+          "01-install-guide.md#1",
+          "01-install-guide.md#2",
+          "01-install-guide.md#4"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q02 (control)",
+      "qid": "Q02",
+      "kind": "control",
+      "rep": 3,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 4.61,
+      "report": {
+        "qid": "Q02",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "correct",
+          "stage": "none",
+          "evidence": [
+            {
+              "document": "01-install-guide.md",
+              "chunk_index": 1,
+              "rank": 1,
+              "note": "System requirements table showing Linux requires Ubuntu 20.04 or later with 4 GB minimum RAM"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "generation",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The answer is correct and properly grounded in the deployed chunks. The system requirements table at rank 1 directly provides the minimum RAM requirement for Linux."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q02"
+            },
+            "result_chars": 275
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q02",
+              "run": "answer"
+            },
+            "result_chars": 181
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q02",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1602
+          }
+        ],
+        "tool_calls": 3,
+        "input_tokens": 6526,
+        "output_tokens": 587,
+        "seen_chunks": [
+          "01-install-guide.md#1",
+          "01-install-guide.md#2",
+          "01-install-guide.md#4"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q09 (control)",
+      "qid": "Q09",
+      "kind": "control",
+      "rep": 1,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 5.1,
+      "report": {
+        "qid": "Q09",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "correct",
+          "stage": "none",
+          "evidence": [
+            {
+              "document": "05-plan-limits.md",
+              "chunk_index": 0,
+              "rank": 2,
+              "note": "The fact '100 requests per minute' is present in the deployed top-3 chunks and correctly cited in the answer"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "generation",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The answer is correct and properly grounded. The required fact about the Pro plan's API rate limit (100 requests per minute) was retrieved at rank 2 and correctly presented with proper citation."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q09"
+            },
+            "result_chars": 267
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q09",
+              "run": "answer"
+            },
+            "result_chars": 180
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q09",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1586
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q09",
+              "run": "answer"
+            },
+            "result_chars": 241
+          }
+        ],
+        "tool_calls": 4,
+        "input_tokens": 6694,
+        "output_tokens": 729,
+        "seen_chunks": [
+          "04-api-integration-faq.md#6",
+          "05-plan-limits.md#0",
+          "05-plan-limits.md#1"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q09 (control)",
+      "qid": "Q09",
+      "kind": "control",
+      "rep": 2,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 5.12,
+      "report": {
+        "qid": "Q09",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "correct",
+          "stage": "none",
+          "evidence": [
+            {
+              "document": "05-plan-limits.md",
+              "chunk_index": 0,
+              "rank": 2,
+              "note": "The fact '100 requests per minute' is present in the deployed top-3 chunks and correctly cited in the answer"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "generation",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The answer is correct and properly grounded. The required fact about the Pro plan's API rate limit (100 requests per minute) was retrieved at rank 2 and correctly presented with proper citation."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q09"
+            },
+            "result_chars": 267
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q09",
+              "run": "answer"
+            },
+            "result_chars": 180
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q09",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1586
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q09",
+              "run": "answer"
+            },
+            "result_chars": 241
+          }
+        ],
+        "tool_calls": 4,
+        "input_tokens": 6694,
+        "output_tokens": 729,
+        "seen_chunks": [
+          "04-api-integration-faq.md#6",
+          "05-plan-limits.md#0",
+          "05-plan-limits.md#1"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q09 (control)",
+      "qid": "Q09",
+      "kind": "control",
+      "rep": 3,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 4.98,
+      "report": {
+        "qid": "Q09",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "correct",
+          "stage": "none",
+          "evidence": [
+            {
+              "document": "05-plan-limits.md",
+              "chunk_index": 0,
+              "rank": 2,
+              "note": "The fact '100 requests per minute' is present in the deployed top-3 chunks and correctly cited in the answer"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "generation",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The answer is correct and properly grounded. The required fact about the Pro plan's API rate limit (100 requests per minute) was retrieved at rank 2 and correctly presented with proper citation."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q09"
+            },
+            "result_chars": 267
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q09",
+              "run": "answer"
+            },
+            "result_chars": 180
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q09",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1586
+          },
+          {
+            "step": 4,
+            "tool": "fact_ranks",
+            "input": {
+              "qid": "Q09",
+              "run": "answer"
+            },
+            "result_chars": 241
+          }
+        ],
+        "tool_calls": 4,
+        "input_tokens": 6694,
+        "output_tokens": 729,
+        "seen_chunks": [
+          "04-api-integration-faq.md#6",
+          "05-plan-limits.md#0",
+          "05-plan-limits.md#1"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q10 (control)",
+      "qid": "Q10",
+      "kind": "control",
+      "rep": 1,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 4.53,
+      "report": {
+        "qid": "Q10",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "correct",
+          "stage": "none",
+          "evidence": [
+            {
+              "document": "05-plan-limits.md",
+              "chunk_index": 0,
+              "rank": 1,
+              "note": "Table shows 'Users included | 3' for Free plan"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "generation",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The answer is correct and grounded. The first retrieved chunk contains the exact fact needed (3 users for Free plan), and the answer accurately reflects this information."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q10"
+            },
+            "result_chars": 246
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q10",
+              "run": "answer"
+            },
+            "result_chars": 149
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q10",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1585
+          }
+        ],
+        "tool_calls": 3,
+        "input_tokens": 6501,
+        "output_tokens": 532,
+        "seen_chunks": [
+          "04-api-integration-faq.md#6",
+          "05-plan-limits.md#0",
+          "05-plan-limits.md#1"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q10 (control)",
+      "qid": "Q10",
+      "kind": "control",
+      "rep": 2,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 4.33,
+      "report": {
+        "qid": "Q10",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "correct",
+          "stage": "none",
+          "evidence": [
+            {
+              "document": "05-plan-limits.md",
+              "chunk_index": 0,
+              "rank": 1,
+              "note": "Table shows 'Users included | 3' for Free plan"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "generation",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The answer is correct and grounded. The first retrieved chunk contains the exact fact needed (3 users for Free plan), and the answer accurately reflects this information."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q10"
+            },
+            "result_chars": 246
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q10",
+              "run": "answer"
+            },
+            "result_chars": 149
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q10",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1585
+          }
+        ],
+        "tool_calls": 3,
+        "input_tokens": 6501,
+        "output_tokens": 532,
+        "seen_chunks": [
+          "04-api-integration-faq.md#6",
+          "05-plan-limits.md#0",
+          "05-plan-limits.md#1"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q10 (control)",
+      "qid": "Q10",
+      "kind": "control",
+      "rep": 3,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 4.48,
+      "report": {
+        "qid": "Q10",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "correct",
+          "stage": "none",
+          "evidence": [
+            {
+              "document": "05-plan-limits.md",
+              "chunk_index": 0,
+              "rank": 1,
+              "note": "Table shows 'Users included | 3' for Free plan"
+            }
+          ],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "generation",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The answer is correct and grounded. The first retrieved chunk contains the exact fact needed (3 users for Free plan), and the answer accurately reflects this information."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q10"
+            },
+            "result_chars": 246
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q10",
+              "run": "answer"
+            },
+            "result_chars": 149
+          },
+          {
+            "step": 3,
+            "tool": "get_chunks",
+            "input": {
+              "qid": "Q10",
+              "run": "answer",
+              "k": 3
+            },
+            "result_chars": 1585
+          }
+        ],
+        "tool_calls": 3,
+        "input_tokens": 6501,
+        "output_tokens": 532,
+        "seen_chunks": [
+          "04-api-integration-faq.md#6",
+          "05-plan-limits.md#0",
+          "05-plan-limits.md#1"
+        ],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q12 (control)",
+      "qid": "Q12",
+      "kind": "control",
+      "rep": 1,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 3.36,
+      "report": {
+        "qid": "Q12",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "correct_decline",
+          "stage": "none",
+          "evidence": [],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "generation",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The system correctly declined to answer a question about Ledgerly's SSO/SAML support, which is not covered in the knowledge base. This matches the expected behavior."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q12"
+            },
+            "result_chars": 289
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q12",
+              "run": "answer"
+            },
+            "result_chars": 189
+          }
+        ],
+        "tool_calls": 2,
+        "input_tokens": 3820,
+        "output_tokens": 473,
+        "seen_chunks": [],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q12 (control)",
+      "qid": "Q12",
+      "kind": "control",
+      "rep": 2,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 3.36,
+      "report": {
+        "qid": "Q12",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "correct_decline",
+          "stage": "none",
+          "evidence": [],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "generation",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The system correctly declined to answer a question about Ledgerly's SSO/SAML support, which is not covered in the knowledge base. This matches the expected behavior."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q12"
+            },
+            "result_chars": 289
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q12",
+              "run": "answer"
+            },
+            "result_chars": 189
+          }
+        ],
+        "tool_calls": 2,
+        "input_tokens": 3820,
+        "output_tokens": 473,
+        "seen_chunks": [],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    },
+    {
+      "case": "Q12 (control)",
+      "qid": "Q12",
+      "kind": "control",
+      "rep": 3,
+      "passed": true,
+      "scores": {
+        "stage": true,
+        "cites": true,
+        "evidence": true,
+        "calls": true,
+        "ruled_out": true
+      },
+      "seconds": 3.39,
+      "report": {
+        "qid": "Q12",
+        "ok": true,
+        "reason": "",
+        "diagnosis": {
+          "class": "correct_decline",
+          "stage": "none",
+          "evidence": [],
+          "confidence": "high",
+          "ruled_out": [
+            "retrieval",
+            "generation",
+            "corpus",
+            "prompt"
+          ],
+          "summary": "The system correctly declined to answer a question about Ledgerly's SSO/SAML support, which is not covered in the knowledge base. This matches the expected behavior."
+        },
+        "steps": [
+          {
+            "step": 1,
+            "tool": "get_case",
+            "input": {
+              "qid": "Q12"
+            },
+            "result_chars": 289
+          },
+          {
+            "step": 2,
+            "tool": "get_answer",
+            "input": {
+              "qid": "Q12",
+              "run": "answer"
+            },
+            "result_chars": 189
+          }
+        ],
+        "tool_calls": 2,
+        "input_tokens": 3820,
+        "output_tokens": 473,
+        "seen_chunks": [],
+        "model_id": "us.anthropic.claude-haiku-4-5-20251001-v1:0",
+        "prompt_sha256_12": "e17b5c29b60d"
+      }
+    }
+  ]
+}
