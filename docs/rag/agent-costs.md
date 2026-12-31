@@ -4,7 +4,7 @@ Living document. It records what each part of the project costs, how we know, wh
 
 ## Why this document exists
 
-Every agent that calls a model adds a cost line. Today there are the RAG, Sal and the investigation agent; Elias will be next. Costs will grow with each one, and some day a budget will force a choice. The choices have to be written down before they are needed.
+Every agent that calls a model adds a cost line. Today there are the RAG, Sal and Tomás (the investigation agent; its code name is `investigator`); Elias will be next. Costs will grow with each one, and some day a budget will force a choice. The choices have to be written down before they are needed.
 
 ## How we read the bill
 
@@ -25,8 +25,8 @@ Total **$3.84** (estimated month, Cost Explorer).
 | Part | Model | USD | How it is attributed |
 | --- | --- | --- | --- |
 | RAG (system under test) | Nova Pro, Nova Micro, Titan Embed V2 | 1.25 | By usage type: certain |
-| Sal (judge) | Claude Haiku 4.5 (primary), Claude Sonnet 4.6 (second opinion, D13) | about 1.35 | **By elimination**: all Haiku minus the investigator, plus all Sonnet |
-| Investigation agent | Claude Haiku 4.5 | about 0.83 | Runner estimate for four runs; equals the bill on the two days it ran alone |
+| Sal (judge) | Claude Haiku 4.5 (primary), Claude Sonnet 4.6 (second opinion, D13) | about 1.35 | **By elimination**: all Haiku minus Tomás, plus all Sonnet |
+| Tomás (investigation agent, code name `investigator`) | Claude Haiku 4.5 | about 0.83 | Runner estimate for four runs; equals the bill on the two days it ran alone |
 | Elias | not running yet | 0 | |
 | Disk (EBS gp3) | not a model | 0.35 | Billed from 8 to 26 December, not billed since 27 December |
 | S3, ECR, VPC, Cost Explorer and others | not models | about 0.07 | |
@@ -38,15 +38,15 @@ Paul runs outside the lab account and does not appear in this bill.
 | What | Limit | Kind | What it covers |
 | --- | --- | --- | --- |
 | Budget "Monthly Cost Budget Lab" | $10 per month, email when actual cost passes $3.50 | Alert | The whole account |
-| Budget "Monthly Sal Judge Claude" | $3 per month, email when actual cost passes $1.50 | Alert | **All Claude models**, not only Sal: it includes the investigator |
-| Investigator | 8 tool calls per case; `--max-cost-usd` per run (1.00 in the criteria runner, 2.00 in the held-out runner) | Brake in code | One run |
+| Budget "Monthly Sal Judge Claude" | $3 per month, email when actual cost passes $1.50 | Alert | **All Claude models**, not only Sal: it includes Tomás |
+| Tomás (`investigator`) | 8 tool calls per case; `--max-cost-usd` per run (1.00 in the criteria runner, 2.00 in the held-out runner) | Brake in code | One run |
 | Sal | `--max-calls N` in `run_llm_judge.py` | Brake in code | One run |
 
 **An alert warns; it does not stop spending.** Both alerts fired on 2026-12-30. The only brakes are the ones in code.
 
 ## Gaps
 
-1. **No per-agent attribution in the bill.** Sal and the investigator share one service line (Haiku 4.5). We separate them by elimination and by the days each ran. Options to evaluate, not verified yet: tagging per agent through application inference profiles, or cost by IAM principal in the detailed billing report.
+1. **No per-agent attribution in the bill.** Sal and Tomás share one service line (Haiku 4.5). We separate them by elimination and by the days each ran. Options to evaluate, not verified yet: tagging per agent through application inference profiles, or cost by IAM principal in the detailed billing report.
 2. The budget "Sal Judge Claude" has a misleading name: it counts every Claude model.
 3. Dollar figures per run are estimates from token counts. They matched the bill on two days; they are not a guarantee for every day.
 
