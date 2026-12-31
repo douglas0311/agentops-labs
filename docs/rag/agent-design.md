@@ -1,6 +1,6 @@
 # Investigation agent: design
 
-Status: **v0 in design** (D23). Nothing here is built yet. v0 runs offline on result files; v1 (live) is described below but not coded.
+Status: **v0 built and validated** (D23 to D27). The report as a list of findings (D28) and the handoff from Sal to Tomás with a case in Jira (D29) are proposed, not built. Public name: **Tomás** (code name `investigator`). v0 runs offline on result files; v1 (live) is described below but not coded.
 
 ## Goal
 Given a bad answer, find out which stage failed and why, using evidence, and say how confident the diagnosis is.
