@@ -49,6 +49,7 @@ Paul runs outside the lab account and does not appear in this bill.
 1. **No per-agent attribution in the bill.** Sal and Tomás share one service line (Haiku 4.5). We separate them by elimination and by the days each ran. Options to evaluate, not verified yet: tagging per agent through application inference profiles, or cost by IAM principal in the detailed billing report.
 2. The budget "Sal Judge Claude" has a misleading name: it counts every Claude model.
 3. Dollar figures per run are estimates from token counts. They matched the bill on two days; they are not a guarantee for every day.
+4. **Tomás's cost grows with the number of failures.** Once D29 is built he is called for every failed question (at most 3 per run), so a bad run costs more than a good one. The figure of about 1.3 cents per investigated case comes from the estimates of the validation runs (D26); it is an estimate, not a measurement from the bill, and D29 sets a code limit of 25 cents per automatic run.
 
 ## Decisions still open (owner: Douglas)
 
@@ -67,3 +68,4 @@ When one of these is decided, it gets its own entry in `decisions.md` and this t
 ## Log
 
 - 2026-12-30: document created; December ledger; Haiku price verified against the bill.
+- 2026-12-30: D29 (handoff from Sal to Tomás, case in Jira) added as a cost driver; see gap 4.
