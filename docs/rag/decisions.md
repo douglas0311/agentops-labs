@@ -482,3 +482,25 @@ Each entry records what was decided, why, and what was left out. Status is `Acce
   3. Everything else as before: Claude Haiku 4.5, 8 tool calls, read-only, 3 runs per case, a cost limit written in the run script.
 - **If it is not met:** the result is recorded as it came, and the old format stays as the default. No tuning on these cases (the rule of D25 and D26).
 - **Not decided here:** how a person reads several findings in a report, and whether the live agent (v1) should rank them. Both wait until the format exists.
+
+## D29. From Sal to Tomás: a failed case starts an investigation, a person decides (proposed)
+- **Status:** Proposed (2026-12-30). Nothing is built. It becomes Accepted when this entry is merged and the build starts.
+- **Context:** Sal gives the verdict (rules first, a Claude call for groundedness, D13 and D14). Tomás, the investigation agent (code name `investigator`), explains why a case failed (D23 to D28). Today a person runs Tomás by hand on saved result files. Two things are missing: the call from one to the other, and the point where a person takes over. Tomás costs about 1.3 cents per case (`docs/rag/agent-costs.md`), so his cost grows with the number of failures, not with traffic.
+- **Decision (for the build):**
+  1. **Trigger.** Any failure verdict from Sal, from the rules or from the groundedness check, starts Tomás automatically, as its own job in the RAG Eval workflow (D22), after the gate. Tomás stays read-only (D23). Sal passes, Tomás is not called.
+  2. **One investigation per failed question, not per repetition.** The report says in how many repetitions it failed. A question that fails in all of them points to a systematic cause; one that fails in some points to instability (the unstable questions of `metrics.py`).
+  3. **Cap: at most 3 failed questions.** More than 3 is treated as a big problem that needs a person, not more investigation. Tomás investigates the first 3 and the report says how many more failed; the person is notified at once. The cap is checked by code, not by the prompt.
+  4. **Its own identity.** A separate GitHub OIDC role for the Tomás job, not the shared CI role. Its trust policy allows only `main` and `eval/*` branches, and its permission is to invoke the one model profile of the `investigator` policy and nothing else. The role ARN lives in a GitHub variable, not in a file. The identity check of the code (today it accepts only `user/investigator`) changes to accept this role, with a test.
+  5. **The person.** The report is saved as a workflow artifact and a case is opened: a GitHub issue with the question, the findings (class, stage), the cited evidence, the repetition count, the link to the run and the cost of the investigation. GitHub sends the email. Nothing with effects happens without a person approving it. The person closes the case with a label, `diagnosis-confirmed` or `diagnosis-wrong`; those labels are the data for deciding how much review Tomás needs later.
+- **Why not the alternatives:** Tomás judging the doubtful answers in place of Sal's model would discard a judge that is already measured (D13, D14), needs no tool loop (the answer and the chunks are already in hand) and would let one agent both declare the failure and explain it. A person validating each report before it is saved would block the flow. No cap would let one bad prompt change turn 24 failed questions into 24 investigations. The shared CI role is far broader than a model call. An email through SNS is possible and private; the issue was chosen because it behaves like a case (open, closed, history, comments) and needs no new AWS service.
+- **Main risk:** a wrong trigger or a loop spends money. The guards are the cap of 3, one investigation per question, the cost limit of the run in the code, and the concurrency group of D22.
+- **Criteria for the build (fixed now, before any code):**
+  1. A Sal result with 2 failed questions, each failed in 5 of 5 repetitions: exactly 2 investigations, each report says "5 of 5".
+  2. A result with 4 failed questions: at most 3 investigations, the report says that 1 more failed, and the notification goes out.
+  3. A result with 0 failures: Tomás is not called and the cost is 0 (checked with a fake model).
+  4. A run from a branch other than `main` or `eval/*` cannot assume the role (checked by running one and expecting the denial).
+  5. Cost of one automatic run at most $0.25, enforced by the code, with the figure checked against Cost Explorer afterwards.
+  6. The case text has the question, class, stage, cited chunks, repetition count, run link and cost, and has no account ID, ARN or secret (checked by a test).
+  7. Tomás himself does not change: the criteria of D26 and D28 stay as they are.
+- **If it is not met:** the result is recorded as it came and the manual flow stays.
+- **Not decided here:** the exact wording of the case; whether the live version (v1) is started by production traces; when to reduce the review of his reports (needs a number of closed cases first).
